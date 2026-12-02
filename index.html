@@ -46,7 +46,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .grid3{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .modes .mode{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 8px;text-align:center}
 .mode b{display:block;font-size:17px;letter-spacing:.02em}
-.mode span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.25}
+.mode span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.25}
 .mode.on{border-color:var(--accent);background:#20270f}
 .mode.on b{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -113,7 +113,7 @@ nav.tabs button.on{color:var(--accent)}
 #tExDesc{display:none;margin:8px auto 0;max-width:420px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.07);color:#c9cfd8;font-size:14px;text-align:left}
 #tExDesc.on{display:block}
 .iconbtn{width:36px;height:36px;border-radius:10px;background:var(--card2);display:grid;place-items:center;color:var(--muted);flex:none}
-.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--muted);margin:2px 4px 0 0}
+.tag{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:var(--card2);color:var(--muted);margin:2px 4px 0 0}
 .tag.mode{background:#20270f;color:var(--accent);font-weight:700}
 .toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
 .toggle:last-child{border-bottom:0}
@@ -130,7 +130,7 @@ nav.tabs button.on{color:var(--accent)}
 .stats .card{text-align:center;padding:12px 6px}
 .stats b{display:block;font-size:24px}
 .stats span{font-size:12px;color:var(--muted)}
-.infobtn{font-size:13px;letter-spacing:0;text-transform:none;color:var(--accent);background:#20270f;border-radius:999px;padding:5px 11px;font-weight:600}
+.infobtn{font-size:14px;letter-spacing:0;text-transform:none;color:var(--accent);background:#20270f;border-radius:999px;padding:9px 13px;font-weight:600}
 .minfo{margin:10px 0 0;padding:0;list-style:none}
 .minfo li{padding:12px 0;border-bottom:1px solid var(--line)}
 .minfo li:last-child{border-bottom:0}
@@ -168,6 +168,14 @@ nav.tabs button.on{color:var(--accent)}
 .rcount{color:var(--muted);font-size:13px;margin:4px 2px 8px}
 .addbtn{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:24px;font-weight:800;flex:none}
 .addbtn.done{background:var(--card2);color:var(--accent);font-size:18px}
+.editing .exline{gap:6px!important}
+.editing .num{display:none}
+.editing .iconbtn{width:32px;height:32px;border-radius:9px}
+.editing .exline>.name{font-size:15px}
+.repbtn{font:inherit;font-size:14px;font-weight:700;color:var(--accent);background:#20270f;border:1.5px dashed var(--accent);border-radius:10px;padding:6px 7px;white-space:nowrap}
+.amt{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 4px}
+.amt button{width:52px;height:52px;border-radius:14px;background:var(--card2);font-size:26px;color:var(--text)}
+.amt input{width:110px;text-align:center;font-size:30px;font-weight:800}
 .coolhint{margin-top:14px;display:flex;gap:10px;align-items:center;color:var(--rest);background:#0f2129;border-radius:12px;padding:12px;font-size:14px}
 
 /* Timer */
@@ -250,7 +258,7 @@ nav.tabs button.on{color:var(--accent)}
 
 <!-- ===== Plan ===== -->
 <section class="view" id="v-plan"><div class="wrap">
-  <div class="row between"><button class="chip sm" id="btnBack">← Zurück</button><div class="row"><button class="chip sm" id="btnOrder">✎ Anpassen</button><button class="chip sm" id="btnShuffle">↻ Neu mischen</button></div></div>
+  <div class="row between"><button class="chip sm" id="btnBack">← Zurück</button><div class="row"><button class="chip sm" id="btnOrder">✎ Anpassen</button><button class="chip sm" id="btnShuffle">↻ Mischen</button></div></div>
   <h1 id="planTitle" style="margin-top:16px"></h1>
   <p class="muted" id="planDesc" style="margin-top:-8px"></p>
   <div id="planLast"></div>
@@ -288,7 +296,8 @@ nav.tabs button.on{color:var(--accent)}
 <!-- ===== Übungen ===== -->
 <section class="view" id="v-ex"><div class="wrap">
   <h1>Übungen</h1>
-  <p class="note" style="color:var(--muted);background:var(--card)">Das sind Beispielübungen. Sie werden durch deine eigene Übungsliste ersetzt.</p>
+  <p class="muted small" style="margin-top:-6px">Alle Übungen, die in Trainings vorkommen können. Mit ✎ bearbeiten, unten eigene hinzufügen.</p>
+  <div class="sfield" style="margin-top:12px"><span>🔍</span><input id="exTabSearch" type="search" placeholder="Übung suchen, z. B. Liegestütz, Rücken, Kettlebell, Rotation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="exTabClear" aria-label="Suche leeren" style="display:block">✕</button></div>
   <div id="exGroups"></div>
   <h2 id="formHead">Übung hinzufügen</h2>
   <div class="card" id="exForm">
@@ -307,7 +316,7 @@ nav.tabs button.on{color:var(--accent)}
     <button class="btn ghost" id="btnAddEx" style="margin-top:12px">+ Hinzufügen</button>
     <button class="btn ghost" id="btnCancelEdit" style="margin-top:8px;display:none;background:none;color:var(--muted)">Abbrechen</button>
   </div>
-  <button class="btn danger" id="btnResetEx" style="margin-top:20px">Beispielübungen wiederherstellen</button>
+  <button class="btn danger" id="btnResetEx" style="margin-top:20px">Übungsliste auf Standard zurücksetzen</button>
 </div></section>
 
 <!-- ===== Einstellungen ===== -->
@@ -450,9 +459,10 @@ const CORE_MAP = {'Crunches':'gerade','V-Ups':'gerade',
 const STAB_TYPES = {ext:'Anti-Streckung',rot:'Rotation & Anti-Rotation',lat:'Anti-Seitneigung',hip:'Hüfte & unterer Rücken'};
 const STAB_MAP = {"Unterarmstütz": "ext", "Hollow Hold": "ext", "Dead Bug": "ext", "Kettlebell Dead Bug": "ext", "Bear Crawl": "ext", "Band Pallof Press (je Seite)": "rot", "Plank Shoulder Taps": "rot", "Bird Dog": "rot", "Plank Up-Downs": "rot", "Kettlebell Around the World": "rot", "Turkish Get-up (je Seite)": "rot", "Kettlebell Halo": "rot", "Seitstütz (je Seite)": "lat", "Kettlebell Suitcase Carry (je Seite)": "lat", "Kettlebell Windmill (je Seite)": "lat", "Superman": "hip", "Swimmers": "hip", "Einbeinige Glute Bridge (je Seite)": "hip", "Einbeiniges Kreuzheben (je Seite)": "hip"};
 const CORE_EXERCISES = [{"name": "Body Saw", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Unterarmstütz. Den ganzen Körper über die Unterarme langsam vor und zurück schieben, Rücken bleibt gerade, kein Hohlkreuz.", "stab": "ext", "core": "tief"}, {"name": "Bärenstand halten", "regions": ["core"], "reps": 30, "unit": "sek", "equip": [], "desc": "Vierfüßlerstand, Knie 2–3 cm über dem Boden anheben und halten. Rücken flach, ruhig atmen.", "stab": "ext"}, {"name": "Hollow Rocks", "regions": ["core", "bauch"], "reps": 15, "unit": "wdh", "equip": [], "desc": "Aus dem Hollow Hold vor und zurück schaukeln wie ein Schaukelstuhl. Unterer Rücken bleibt rund am Boden, Körperspannung halten.", "stab": "ext", "core": "tief", "hard": true}, {"name": "Plank mit Arm- und Beinheben", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Hoher Liegestütz. Abwechselnd einen Arm nach vorn oder ein Bein nach hinten anheben, Hüfte bleibt waagerecht.", "stab": "rot"}, {"name": "Bird Dog im Stütz", "regions": ["core"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Hoher Liegestütz. Gegenüberliegenden Arm und Bein gleichzeitig anheben und kurz halten, Seite wechseln. Becken nicht kippen.", "stab": "rot", "hard": true}, {"name": "Seitstütz mit Hüftheben (je Seite)", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Seitstütz auf dem Unterarm. Hüfte langsam Richtung Boden senken und wieder über die Linie anheben.", "stab": "lat", "core": "anti"}, {"name": "Seitstütz mit Rotation (je Seite)", "regions": ["core"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Seitstütz, oberer Arm zur Decke. Arm unter dem Körper durchfädeln und wieder aufdrehen, Hüfte bleibt oben.", "stab": "rot"}, {"name": "Copenhagen Plank (je Seite)", "regions": ["core", "beine"], "reps": 20, "unit": "sek", "equip": [], "desc": "Seitstütz, oberes Bein auf Sofa oder Stuhl, unteres Bein in der Luft. Halten, Körper gerade. Trainiert auch die Adduktoren.", "stab": "lat", "hard": true}, {"name": "Glute Bridge March", "regions": ["core", "po"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Glute Bridge oben halten und abwechselnd ein Knie zur Brust heben. Becken bleibt gerade, nicht absinken.", "stab": "hip"}, {"name": "Umgekehrter Stütz", "regions": ["core", "po", "arme"], "reps": 30, "unit": "sek", "equip": [], "desc": "Im Sitzen Hände hinter dem Po, Beine gestreckt. Hüfte anheben, bis der Körper eine Linie bildet, halten.", "stab": "hip"}, {"name": "Kettlebell Racked Carry (je Seite)", "regions": ["core"], "reps": 40, "unit": "sek", "equip": ["kettlebell"], "desc": "Kettlebell in der Frontposition an der Schulter tragen und aufrecht gehen. Nicht zur Seite oder nach hinten lehnen.", "stab": "lat"}, {"name": "Kettlebell Overhead Carry (je Seite)", "regions": ["core", "schultern"], "reps": 30, "unit": "sek", "equip": ["kettlebell"], "desc": "Kettlebell mit gestrecktem Arm über Kopf tragen und gehen. Rippen unten, kein Hohlkreuz.", "stab": "lat"}, {"name": "Kettlebell Plank Pull-Through", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": ["kettlebell"], "desc": "Hoher Liegestütz, Kettlebell neben dem Körper. Mit der gegenüberliegenden Hand unter dem Körper durchziehen, Hüfte ruhig.", "stab": "rot"}, {"name": "Kettlebell Plank Row (je Seite)", "regions": ["core", "ruecken"], "reps": 8, "unit": "wdh", "equip": ["kettlebell"], "desc": "Hoher Liegestütz, eine Hand am Kettlebell-Griff. Kettlebell zur Hüfte rudern, ohne dass sich der Körper aufdreht.", "stab": "rot", "hard": true}, {"name": "Kettlebell Holzhacker (je Seite)", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell diagonal von der Hüfte über die andere Schulter führen und kontrolliert zurück. Bewegung aus dem Rumpf.", "stab": "rot", "core": "schraeg"}, {"name": "Kettlebell Suitcase Deadlift (je Seite)", "regions": ["core", "beine"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell seitlich neben einem Fuß. Mit geradem Rücken einseitig aufheben, ohne zur Seite zu kippen.", "stab": "lat"}, {"name": "Band Holzhacker (je Seite)", "regions": ["core", "bauch"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Band unten befestigt. Diagonal vom Knie über die gegenüberliegende Schulter ziehen, Arme gestreckt, Bewegung aus dem Rumpf.", "stab": "rot", "core": "schraeg"}, {"name": "Band Dead Bug", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": ["band"], "desc": "Dead Bug, die Hände halten ein hinter dem Kopf befestigtes Band über der Brust. Unterer Rücken bleibt am Boden.", "stab": "ext", "core": "tief"}, {"name": "Band Seitneigung (je Seite)", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Auf einem Bandende stehen, anderes Ende in der Hand. Kontrolliert zur Gegenseite aufrichten und langsam zurück.", "stab": "lat"}, {"name": "Band Überkopfdrücken kniend", "regions": ["core", "schultern"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Aufrecht kniend, Band unter den Knien. Über Kopf drücken, ohne ins Hohlkreuz zu gehen, Po angespannt.", "stab": "ext"}, {"name": "Band Glute Bridge", "regions": ["core", "po"], "reps": 15, "unit": "wdh", "equip": ["band"], "desc": "Band über den Knien. Glute Bridge und oben die Knie gegen das Band nach außen drücken.", "stab": "hip"}];
+const ABS_EXERCISES = [{"name": "Sit-ups", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Rückenlage, Füße aufgestellt. Mit Bauchkraft Wirbel für Wirbel bis zum Sitzen aufrollen und langsam wieder ablegen. Nicht mit Schwung arbeiten.", "core": "gerade"}, {"name": "Toe Touches", "regions": ["bauch"], "reps": 15, "unit": "wdh", "equip": [], "desc": "Rückenlage, Beine senkrecht nach oben. Mit gestreckten Armen Richtung Zehen greifen, dabei die Schultern vom Boden lösen. Langsam zurück.", "core": "gerade"}, {"name": "Butterfly Sit-ups", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Fußsohlen aneinander, Knie fallen nach außen. Arme über dem Kopf, aufrollen und mit den Händen zu den Füßen greifen, langsam ablegen.", "core": "gerade"}, {"name": "Crunch halten", "regions": ["bauch"], "reps": 20, "unit": "sek", "equip": [], "desc": "Crunch-Position: Schulterblätter angehoben, Blick schräg nach oben. Oben halten und ruhig weiteratmen, Nacken locker.", "core": "gerade"}, {"name": "Klappmesser", "regions": ["bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Rückenlage, Arme und Beine gestreckt. Oberkörper und Beine gleichzeitig anheben und in der Mitte treffen, kontrolliert ablegen.", "core": "gerade", "hard": true}, {"name": "Kettlebell Crunch", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": ["kettlebell"], "desc": "Rückenlage, Füße aufgestellt, Kettlebell an den Hörnern auf der Brust. Schulterblätter mit Bauchkraft anheben, langsam ablegen.", "core": "gerade"}, {"name": "Kettlebell Sit-up", "regions": ["bauch"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell vor der Brust halten, Füße aufgestellt. Bis zum Sitzen aufrollen und kontrolliert ablegen. Füße bleiben am Boden.", "core": "gerade", "hard": true}, {"name": "Band Crunch kniend", "regions": ["bauch"], "reps": 15, "unit": "wdh", "equip": ["band"], "desc": "Band oben befestigt, kniend die Enden neben dem Kopf halten. Oberkörper einrollen, Ellbogen Richtung Knie, Hüfte bleibt ruhig.", "core": "gerade"}];
 const MODES = {
   amrap:{name:'AMRAP',desc:'So viele Runden wie möglich'},
-  emom:{name:'EMOM',desc:'Jede Minute eine Übung'},
+  emom:{name:'EMOM',desc:'Feste Intervalle, z. B. jede Minute'},
   tabata:{name:'TABATA',desc:'Belastung / Pause im Wechsel'},
   zirkel:{name:'ZIRKEL',desc:'Stationen nacheinander, mehrere Durchgänge'}
 };
@@ -488,6 +498,10 @@ if(store.get('fa_defv',1)<5){ // Core-Kategorie: bestehende Übungen zuordnen + 
   exercises.forEach(e=>{if(STAB_MAP[e.name]){if(!e.regions.includes('core'))e.regions.push('core');if(!e.stab)e.stab=STAB_MAP[e.name]}});
   CORE_EXERCISES.forEach(d=>{if(!exercises.some(e=>e.name===d.name))exercises.push({...d,id:uid()})});
   store.set('fa_defv',5);
+}
+if(store.get('fa_defv',1)<6){ // neue Übungen für gerade Bauchmuskeln
+  ABS_EXERCISES.forEach(d=>{if(!exercises.some(e=>e.name===d.name))exercises.push({...d,id:uid()})});
+  store.set('fa_defv',6);store.set('fa_exercises',exercises);
 }
 exercises.forEach(e=>{if(e.core===undefined&&CORE_MAP[e.name]){e.core=CORE_MAP[e.name]}});
 const VALID_EQ=EQUIP.map(q=>q.id);
@@ -687,6 +701,8 @@ function repsFor(e,w){
   return Math.max(3,Math.round(e.reps*f));
 }
 const repText=(e,r)=>e.unit==='sek'?r+' Sek.':r+' Wdh.';
+const itemUnit=it=>it.unit||it.ex.unit;
+const itemText=it=>repText({unit:itemUnit(it)},it.reps);
 function pickStretches(regions){
   const regs=regions.includes('ganzkoerper')?['beine','ruecken','brust','po','schultern']:regions;
   const per=regs.length>=3?1:regs.length===2?2:3;
@@ -712,13 +728,13 @@ function buildPhases(w){
     for(let r=0;r<R;r++)P.push({type:'work',dur:w.emomInt,label:`Runde ${r+1}/${R}`,item:r%n,round:r+1});
   }else if(w.mode==='zirkel'){
     for(let r=0;r<w.zRounds;r++)for(let i=0;i<n;i++){
-      P.push({type:'work',dur:w.zWork,label:`Durchgang ${r+1}/${w.zRounds}`,item:i,round:r+1,station:i+1});
+      P.push({type:'work',dur:w.items[i].dur||w.zWork,label:`Durchgang ${r+1}/${w.zRounds}`,item:i,round:r+1,station:i+1});
       if(i<n-1){if(w.zChange>0)P.push({type:'rest',dur:w.zChange,label:'Wechsel',item:i+1,round:r+1,station:i+2})}
       else if(r<w.zRounds-1&&w.zRest>0)P.push({type:'rest',dur:w.zRest,label:'Pause bis Durchgang '+(r+2),item:0,round:r+1,station:1});
     }
   }else{
     for(let r=0;r<w.tabRounds;r++){
-      P.push({type:'work',dur:w.tabWork,label:`Runde ${r+1}/${w.tabRounds}`,item:r%n,round:r+1});
+      P.push({type:'work',dur:w.items[r%n].dur||w.tabWork,label:`Runde ${r+1}/${w.tabRounds}`,item:r%n,round:r+1});
       if(w.tabRest>0&&r<w.tabRounds-1)P.push({type:'rest',dur:w.tabRest,label:'Pause',item:(r+1)%n,round:r+1});
     }
   }
@@ -756,6 +772,31 @@ $('#btnOrder').onclick=()=>{orderMode=!orderMode;renderPlan()};
 function moveItem(i,d){
   const j=i+d,it=current.items;if(j<0||j>=it.length)return;
   [it[i],it[j]]=[it[j],it[i]];buildPhases(current);renderPlan();
+}
+/* Wiederholungen / Zeit einer einzelnen Übung im Plan ändern */
+function editItemAmount(i){
+  const w=current,it=w.items[i],timed=w.mode==='tabata'||w.mode==='zirkel';
+  const glob=w.mode==='tabata'?w.tabWork:w.zWork;
+  let unit=itemUnit(it),val=timed?(it.dur||glob):(it.reps||it.ex.reps||10);
+  modal(`<div class="notebox"><h3>${esc(it.ex.name)}</h3>
+    <p class="nmeta">${timed?`Arbeitszeit nur für diese Übung (Standard: ${glob} s)`:'Wiederholungen oder Haltezeit für dieses Training'}</p>
+    <div class="amt"><button id="amM">−</button><input class="nf" id="amV" type="number" inputmode="numeric" min="1" value="${val}"><button id="amP">+</button></div>
+    ${timed?'<p class="nmeta" style="text-align:center;margin-top:6px">Sekunden</p>':`<div class="seg" id="amU" style="margin-top:10px"><button data-u="wdh" class="${unit!=='sek'?'on':''}">Wiederholungen</button><button data-u="sek" class="${unit==='sek'?'on':''}">Sekunden</button></div>`}</div>
+    <button class="btn primary" id="amSave">Übernehmen</button>
+    ${timed&&it.dur?'<button class="btn ghost" id="amReset">Auf Standard zurücksetzen</button>':''}
+    <button class="btn ghost" data-a="x">Abbrechen</button>`);
+  const step=()=>timed||unit==='sek'?5:1;
+  const setV=v=>{$('#amV').value=Math.max(1,v)};
+  $('#amM').onclick=()=>setV((parseInt($('#amV').value,10)||0)-step());
+  $('#amP').onclick=()=>setV((parseInt($('#amV').value,10)||0)+step());
+  $$('#amU button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;$$('#amU button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#amSave').onclick=()=>{
+    const v=parseInt($('#amV').value,10);if(!(v>0)){toast('Bitte gültige Zahl');return}
+    if(timed)it.dur=v===glob?undefined:v;
+    else{it.reps=v;it.unit=unit===it.ex.unit?undefined:unit}
+    $('#modal').classList.remove('on');buildPhases(w);renderPlan();
+  };
+  const r=$('#amReset');if(r)r.onclick=()=>{it.dur=undefined;$('#modal').classList.remove('on');buildPhases(w);renderPlan()};
 }
 function removeItem(i){
   if(current.items.length<=1){toast('Mindestens eine Übung muss bleiben');return}
@@ -863,12 +904,14 @@ function renderPlan(){
   $('#planDesc').textContent=reg+' · '+LEVELS[w.level].name+'. '+desc;
   const last=w.shared||(w.planId?history.find(h=>h.planId===w.planId):null),lx=(last&&last.exNotes)||{};
   $('#planLast').innerHTML=last?`<div class="lastres">${w.shared?'📨 Geteiltes Training':'↻ Letztes Mal'} (${new Date(last.date).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}): <b>${resText(last)}</b> in ${fmt(last.done)} min${last.note?`<br><span>📝 ${esc(last.note)}</span>`:''}</div>`:'';
-  $('#planList').innerHTML=w.items.map((it,i)=>exRow({num:i+1,name:it.ex.name,sub:(lx[i]?`<b style="color:var(--accent)">${w.shared?'Notiz':'Zuletzt'}: ${esc(lx[i])}</b> · `:'')+regName(it.reg)+(it.reg==='bauch'&&it.ex.core?' · '+CORE_TYPES[it.ex.core]:'')+(it.reg==='core'&&it.ex.stab?' · '+STAB_TYPES[it.ex.stab]:'')+(needs(it.ex).length?' · '+needs(it.ex).map(eqName).join(', '):''),right:w.mode==='tabata'?'max.':w.mode==='zirkel'?w.zWork+' s':repText(it.ex,it.reps),desc:it.ex.desc,
+  $('#planList').innerHTML=w.items.map((it,i)=>exRow({num:i+1,name:it.ex.name,sub:(lx[i]?`<b style="color:var(--accent)">${w.shared?'Notiz':'Zuletzt'}: ${esc(lx[i])}</b> · `:'')+regName(it.reg)+(it.reg==='bauch'&&it.ex.core?' · '+CORE_TYPES[it.ex.core]:'')+(it.reg==='core'&&it.ex.stab?' · '+STAB_TYPES[it.ex.stab]:'')+(needs(it.ex).length?' · '+needs(it.ex).map(eqName).join(', '):''),right:(()=>{const t=w.mode==='tabata'?(it.dur?it.dur+' s':'max.'):w.mode==='zirkel'?(it.dur||w.zWork)+' s':itemText(it);return orderMode?`<button class="repbtn" data-rep-edit="${i}">${t} ✎</button>`:t})(),desc:it.ex.desc,
     extra:orderMode?`<button class="iconbtn" data-up="${i}" aria-label="Nach oben" ${i===0?'disabled style="opacity:.3"':''}>↑</button><button class="iconbtn" data-down="${i}" aria-label="Nach unten" ${i===w.items.length-1?'disabled style="opacity:.3"':''}>↓</button><button class="iconbtn" data-rm="${i}" aria-label="Entfernen" style="color:var(--danger)">✕</button>`
       :`<button class="iconbtn" data-swap="${i}" aria-label="Übung tauschen">↻</button>`})).join('');
   $$('[data-up]').forEach(b=>b.onclick=()=>moveItem(+b.dataset.up,-1));
   $$('[data-down]').forEach(b=>b.onclick=()=>moveItem(+b.dataset.down,1));
+  $('#planList').classList.toggle('editing',orderMode);
   $$('[data-rm]').forEach(b=>b.onclick=()=>removeItem(+b.dataset.rm));
+  $$('[data-rep-edit]').forEach(b=>b.onclick=e=>{e.stopPropagation();editItemAmount(+b.dataset.repEdit)});
   $('#btnOrder').classList.toggle('on',orderMode);$('#btnOrder').textContent=orderMode?'✓ Fertig':'✎ Anpassen';
   bindDesc($('#planList'));
   $$('[data-swap]').forEach(b=>b.onclick=()=>swapItem(+b.dataset.swap));
@@ -1024,7 +1067,7 @@ function startRun(w){
   $('#tSingle').style.display=isA?'none':'block';
   $('#tList').style.display=isA&&!to?'block':'none';
   $('#tCounter').style.display=isA?'flex':'none';
-  if(isA){$('#tListUl').innerHTML=w.items.map((it,i)=>exRow({num:i+1,name:it.ex.name,right:repText(it.ex,it.reps),desc:it.ex.desc})).join('');bindDesc($('#tListUl'))}
+  if(isA){$('#tListUl').innerHTML=w.items.map((it,i)=>exRow({num:i+1,name:it.ex.name,right:itemText(it),desc:it.ex.desc})).join('');bindDesc($('#tListUl'))}
   $('#tExDesc').classList.remove('on');
   $('#tRn').textContent='0';
   $('#tPause').textContent='⏸ Pause';
@@ -1075,9 +1118,9 @@ function render(p,rem,t){
   const nx=run.phases.slice(run.phase+1).find(x=>x.type!=='rest');
   let exn=it.ex.name,reps='',next='',rounds='';
   if(p.type==='prep'||p.type==='rest')exn='Als Nächstes: '+it.ex.name;
-  if(w.mode==='zirkel'){reps=p.type==='work'?(it.reps?repText(it.ex,it.reps):'so viele wie möglich'):'';rounds=p.type==='prep'?'':`Durchgang <b>${p.round}</b> / ${w.zRounds} · Station ${p.station} / ${w.items.length}`}
+  if(w.mode==='zirkel'){reps=p.type==='work'?(it.reps?itemText(it):'so viele wie möglich'):'';rounds=p.type==='prep'?'':`Durchgang <b>${p.round}</b> / ${w.zRounds} · Station ${p.station} / ${w.items.length}`}
   else if(w.mode==='tabata'){reps=p.type==='work'?'maximal':'';rounds=p.type==='prep'?'':`Runde <b>${p.round}</b> / ${w.tabRounds}`}
-  else if(w.mode==='emom'){reps=repText(it.ex,it.reps);rounds=p.type==='prep'?'':`Runde <b>${p.round}</b> / ${emomRounds(w)}`}
+  else if(w.mode==='emom'){reps=itemText(it);rounds=p.type==='prep'?'':`Runde <b>${p.round}</b> / ${emomRounds(w)}`}
   else{reps=p.type==='cool'?p.sub:'';rounds=p.type==='prep'?'':`Dehnung <b>${p.round}</b> / ${w.items.length}`}
   if(w.mode==='cool'){
     next=it.ex.cue;
@@ -1123,14 +1166,15 @@ function finish(complete){
   const entry={id:w.id+uid(),timerOnly:!!w.timerOnly,date:new Date().toISOString(),mode:w.mode,level:w.level,regions:w.regions,detail,
     planned:w.total,done:Math.max(0,Math.round(t-run.prep)),complete,
     rounds:w.mode==='amrap'?run.rounds:doneWork,ofRounds:w.mode==='emom'?emomRounds(w):w.mode==='tabata'?w.tabRounds:w.mode==='zirkel'?w.zRounds*w.items.length:null,
-    exercises:w.timerOnly?[]:w.items.map(i=>i.ex.name+(i.reps?` (${repText(i.ex,i.reps)})`:'')),
+    exercises:w.timerOnly?[]:w.items.map(i=>i.ex.name+(i.reps?` (${itemText(i)})`:'')+(i.dur?` (${i.dur} s)`:'')),
     planId:w.planId||w.id,note:'',exNotes:{},plan:snapshot(w)};
   const saved=entry.done>0;
   if(saved){history.unshift(entry);store.set('fa_history',history)}
   const res=()=>w.mode==='amrap'?'':`${entry.rounds} von ${entry.ofRounds} ${w.mode==='zirkel'?'Stationen':'Runden'}`;
   const am=w.mode==='amrap'?`<p class="muted small" style="margin:12px 0 0;text-align:center">Geschaffte Runden</p>
     <div class="stepper"><button id="stM">−</button><b id="stV">${entry.rounds}</b><button id="stP">+</button></div>`:'';
-  modal(`<h3>${complete?'Geschafft! 🎉':'Training gespeichert'}</h3><p class="muted">${MODES[w.mode].name} · ${fmt(entry.done)} min${res()?' · '+res():''}</p>${am}
+  $('#tClock').textContent='0:00';$('#tBar').style.width=complete?'100%':$('#tBar').style.width;
+  modal(`<h3>${complete?'Geschafft! 🎉':saved?'Training gespeichert':'Nicht gespeichert – zu kurz'}</h3><p class="muted">${MODES[w.mode].name} · ${fmt(entry.done)} min${res()?' · '+res():''}</p>${am}
     ${saved?'<button class="btn ghost" data-a="note">📝 Notiz &amp; Gewichte eintragen</button>':''}
     <button class="btn cool" data-a="cool">🧘 Cool-down &amp; Dehnen (≈ ${fmtMin(stretchDur(w.cool))})</button>
     <button class="btn ghost" data-a="ok">Ohne Cool-down beenden</button>`,a=>{
@@ -1146,14 +1190,14 @@ function finish(complete){
 function snapshot(w){
   const keys=['mode','level','regions','minutes','emomInt','tabRounds','tabWork','tabRest','zWork','zChange','zRounds','zRest','timerOnly'];
   const p={};keys.forEach(k=>p[k]=w[k]);
-  p.items=w.items.map(it=>({id:it.ex.id,name:it.ex.name,reps:it.reps,unit:it.ex.unit,reg:it.reg,desc:it.ex.desc||'',equip:it.ex.equip||[]}));
+  p.items=w.items.map(it=>({id:it.ex.id,name:it.ex.name,reps:it.reps,unit:itemUnit(it),dur:it.dur||null,reg:it.reg,desc:it.ex.desc||'',equip:it.ex.equip||[]}));
   return p;
 }
 function resText(h){return h.mode==='amrap'?`${h.rounds} Runden`:`${h.rounds}${h.ofRounds?'/'+h.ofRounds:''} ${h.mode==='zirkel'?'Stationen':'Runden'}`}
 function repeatWorkout(h){
   const p=h.plan;if(!p)return;
   const w={...p,regions:[...(p.regions||[])],id:uid(),planId:h.planId||h.id,
-    items:p.items.map(it=>({ex:exercises.find(e=>e.id===it.id)||{id:it.id,name:it.name,unit:it.unit||'wdh',desc:it.desc,equip:it.equip||[],regions:[it.reg]},reg:it.reg,reps:it.reps}))};
+    items:p.items.map(it=>({ex:exercises.find(e=>e.id===it.id)||{id:it.id,name:it.name,unit:it.unit||'wdh',desc:it.desc,equip:it.equip||[],regions:[it.reg]},reg:it.reg,reps:it.reps,unit:it.unit||undefined,dur:it.dur||undefined}))};
   w.wanted=w.items.length;
   w.cool=pickStretches(w.regions.length?w.regions:['ganzkoerper']);
   buildPhases(w);current=w;
@@ -1178,7 +1222,7 @@ function shareLink(h){
   const p=h.plan;
   // Kompakt: nur Name, Wdh., Region (+ 's' für Sekunden) je Übung → kurzer Link, den Nachrichten-Apps vollständig erkennen
   const d=[2,PLAN_KEYS.map(k=>p[k]??0),p.regions||[],p.timerOnly?1:0,
-    p.items.map(it=>{const a=[it.name,it.reps||0,it.reg||''];if(it.unit==='sek')a.push('s');return a}),
+    p.items.map(it=>{const a=[it.name,it.reps||0,it.reg||'',it.unit==='sek'?'s':''];if(it.dur)a.push(it.dur);return a}),
     h.note||'',h.exNotes||{},h.date,h.rounds,h.ofRounds||0,h.done,h.complete?1:0];
   return location.origin+location.pathname+'#w'+b64e(JSON.stringify(d));
 }
@@ -1199,7 +1243,7 @@ function decodeShared(str){
   if(m){
     const a=JSON.parse(b64d(m[1]));if(!Array.isArray(a)||a[0]!==2)throw 0;
     const plan={};PLAN_KEYS.forEach((k,i)=>plan[k]=a[1][i]);plan.regions=a[2];plan.timerOnly=!!a[3];
-    plan.items=a[4].map(([name,reps,reg,u])=>({name,reps:reps||null,reg,unit:u==='s'?'sek':'wdh'}));
+    plan.items=a[4].map(([name,reps,reg,u,dur])=>({name,reps:reps||null,reg,unit:u==='s'?'sek':'wdh',dur:dur||null}));
     return {plan,note:a[5],exNotes:a[6],date:a[7],mode:plan.mode,rounds:a[8],ofRounds:a[9]||null,done:a[10],complete:!!a[11]};
   }
   m=str.match(/#t=([\w-]+)/);if(m)return JSON.parse(b64d(m[1])); // ältere, lange Links
@@ -1213,7 +1257,7 @@ function openSharedData(d){
     config.timerOnly=true;saveConfig();renderCreate();show('v-create');toast('Geteilter Timer übernommen');return;
   }
   const w={...p,regions:[...(p.regions||[])],id:uid(),planId:null,
-    items:p.items.map(it=>({ex:(it.id&&exercises.find(e=>e.id===it.id))||exercises.find(e=>e.name===it.name)||{id:'shared-'+uid(),name:it.name,unit:it.unit||'wdh',desc:it.desc||'',equip:it.equip||[],regions:[it.reg]},reg:it.reg,reps:it.reps}))};
+    items:p.items.map(it=>({ex:(it.id&&exercises.find(e=>e.id===it.id))||exercises.find(e=>e.name===it.name)||{id:'shared-'+uid(),name:it.name,unit:it.unit||'wdh',desc:it.desc||'',equip:it.equip||[],regions:[it.reg]},reg:it.reg,reps:it.reps,unit:it.unit||undefined,dur:it.dur||undefined}))};
   w.shared={date:d.date,mode:d.mode,rounds:d.rounds,ofRounds:d.ofRounds,done:d.done,note:d.note,exNotes:d.exNotes||{}};
   w.wanted=w.items.length;w.cool=pickStretches(w.regions.length?w.regions:['ganzkoerper']);
   buildPhases(w);current=w;orderMode=false;renderPlan();show('v-plan');
@@ -1282,19 +1326,20 @@ function renderHistory(){
   $$('[data-rep]').forEach(b=>b.onclick=()=>repeatWorkout(history.find(h=>h.id===b.dataset.rep)));
   $$('[data-note]').forEach(b=>b.onclick=()=>editNotes(b.dataset.note,renderHistory));
   $$('[data-share]').forEach(b=>b.onclick=()=>shareEntry(b.dataset.share));
-  $$('[data-del]').forEach(b=>b.onclick=()=>{history=history.filter(h=>h.id!==b.dataset.del);store.set('fa_history',history);renderHistory()});
+  $$('[data-del]').forEach(b=>b.onclick=()=>modal(`<h3>Training löschen?</h3><p class="muted">Das Training samt Notizen wird aus dem Verlauf entfernt.</p><button class="btn danger" data-a="y">Löschen</button><button class="btn ghost" data-a="n">Abbrechen</button>`,a=>{if(a==='y'){history=history.filter(h=>h.id!==b.dataset.del);store.set('fa_history',history);renderHistory()}}));
 }
 
 /* ===== Übungen ===== */
 let newUnit='wdh',newRegs=[],newEq=[],newCore=null,newStab=null,exFilter='all',editId=null;
 function renderExercises(){
   const cnt=id=>exercises.filter(e=>e.regions.includes(id)).length;
-  const list=exercises.filter(e=>exFilter==='all'||e.regions.includes(exFilter)||needs(e).includes(exFilter)||(exFilter==='kg'&&!needs(e).length)).sort((a,b)=>a.name.localeCompare(b.name,'de'));
+  const words=norm($('#exTabSearch').value).trim().split(/\s+/).filter(Boolean);
+  const list=exercises.filter(e=>(exFilter==='all'||e.regions.includes(exFilter)||needs(e).includes(exFilter)||(exFilter==='kg'&&!needs(e).length))&&(!words.length||(h=>words.every(w=>h.includes(w)))(hay(e)))).sort((a,b)=>a.name.localeCompare(b.name,'de'));
   $('#exGroups').innerHTML=`<div class="chips" style="margin-top:14px"><button class="chip sm ${exFilter==='all'?'on':''}" data-f="all">Alle (${exercises.length})</button>${REGIONS.map(r=>`<button class="chip sm ${exFilter===r.id?'on':''}" data-f="${r.id}">${r.name} (${cnt(r.id)})</button>`).join('')}</div>
     <div class="chips" style="margin-top:8px"><button class="chip sm ${exFilter==='kg'?'on':''}" data-f="kg">Körpergewicht (${exercises.filter(e=>!needs(e).length).length})</button>${EQUIP.map(q=>`<button class="chip sm ${exFilter===q.id?'on':''}" data-f="${q.id}">${q.name} (${exercises.filter(e=>needs(e).includes(q.id)).length})</button>`).join('')}</div>
     <div class="card" style="margin-top:12px"><ul class="exlist" id="exUl">${list.length?list.map(e=>exRow({name:e.name,sub:`<span class="rtags">${e.regions.map(id=>`<span class="tag">${regName(id)}</span>`).join('')}${needs(e).map(q=>`<span class="tag" style="color:var(--warn)">${eqName(q)}</span>`).join('')}${e.core&&CORE_TYPES[e.core]?`<span class="tag" style="color:var(--rest)">${CORE_TYPES[e.core]}</span>`:''}${e.stab&&STAB_TYPES[e.stab]&&e.regions.includes('core')?`<span class="tag" style="color:#c9a0ff">${STAB_TYPES[e.stab]}</span>`:''}${e.hard?'<span class="tag" style="color:#ff8a8a">anspruchsvoll</span>':''}</span>`,
-      right:`<span class="muted small" style="font-weight:500">${repText(e,e.reps)}</span>`,desc:e.desc,extra:`<button class="iconbtn" data-edit="${e.id}" aria-label="Bearbeiten">✎</button><button class="iconbtn" data-dex="${e.id}" aria-label="Löschen">✕</button>`})).join(''):'<li class="muted small">Noch keine Übungen</li>'}</ul></div>
-    <p class="muted small">Tippe auf eine Übung, um die Erklärung zu sehen.</p>`;
+      right:`<span class="muted small" style="font-weight:500">${repText(e,e.reps)}</span>`,desc:e.desc,extra:`<button class="iconbtn" data-edit="${e.id}" aria-label="Bearbeiten">✎</button><button class="iconbtn" data-dex="${e.id}" aria-label="Löschen">✕</button>`})).join(''):'<li class="muted small">Keine passende Übung – unten kannst du sie selbst anlegen.</li>'}</ul></div>
+    <p class="muted small">${words.length?list.length+' Treffer · ':''}Tippe auf eine Übung, um die Erklärung zu sehen.</p>`;
   $$('[data-f]').forEach(b=>b.onclick=()=>{exFilter=b.dataset.f;renderExercises()});
   bindDesc($('#exUl'));
   $$('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit));
@@ -1343,8 +1388,8 @@ $('#btnAddEx').onclick=()=>{
   store.set('fa_exercises',exercises);
   resetForm();renderExercises();toast(wasEdit?'Änderungen gespeichert':'Übung hinzugefügt');
 };
-$('#btnResetEx').onclick=()=>modal(`<h3>Beispielübungen wiederherstellen?</h3><p class="muted">Deine eigenen Änderungen gehen verloren.</p><button class="btn danger" data-a="y">Wiederherstellen</button><button class="btn ghost" data-a="n">Abbrechen</button>`,a=>{
-  if(a==='y'){exercises=[...DEFAULT_EXERCISES,...EQUIP_EXERCISES,...MORE_EXERCISES,...CORE_EXERCISES].map(e=>({...e,id:uid()}));exercises.forEach(e=>{if(STAB_MAP[e.name]){if(!e.regions.includes('core'))e.regions.push('core');e.stab=STAB_MAP[e.name]}});store.set('fa_exercises',exercises);renderExercises()}});
+$('#btnResetEx').onclick=()=>modal(`<h3>Übungsliste zurücksetzen?</h3><p class="muted">Alle Standard-Übungen werden wiederhergestellt. Deine eigenen Übungen und Änderungen gehen dabei verloren – vorher am besten unter Einstellungen exportieren.</p><button class="btn danger" data-a="y">Wiederherstellen</button><button class="btn ghost" data-a="n">Abbrechen</button>`,a=>{
+  if(a==='y'){exercises=[...DEFAULT_EXERCISES,...EQUIP_EXERCISES,...MORE_EXERCISES,...CORE_EXERCISES,...ABS_EXERCISES].map(e=>({...e,id:uid()}));exercises.forEach(e=>{if(STAB_MAP[e.name]){if(!e.regions.includes('core'))e.regions.push('core');e.stab=STAB_MAP[e.name]}});store.set('fa_exercises',exercises);renderExercises()}});
 
 /* ===== Einstellungen ===== */
 function renderSettings(){
@@ -1376,6 +1421,7 @@ function exportData(){
   return JSON.stringify({app:'gymjongun',version:1,exportedAt:new Date().toISOString(),exercises,history,config,settings},null,1);
 }
 $('#btnExport').onclick=async()=>{
+  store.set('fa_lastExport',Date.now());
   const txt=exportData(),name=`gymjongun-backup-${new Date().toISOString().slice(0,10)}.json`;
   let done=false;
   try{
@@ -1444,8 +1490,20 @@ $('#modeInfo').onclick=()=>modal(`<h3>Die Modi kurz erklärt</h3><ul class="minf
 renderCreate();
 openShared();
 $('#btnPasteShared').onclick=pasteShared;
+/* Erinnerung: alle 30 Tage sichern (nur wenn es etwas zu sichern gibt) */
+(function backupReminder(){
+  const last=store.get('fa_lastExport',0),nag=store.get('fa_backupNag',0),day=864e5;
+  if(history.length<3||Date.now()-last<30*day||Date.now()-nag<3*day||/^#(w|t=)/.test(location.hash))return;
+  setTimeout(()=>{if(run||$('#modal').classList.contains('on'))return;
+    store.set('fa_backupNag',Date.now());
+    modal(`<h3>Zeit für ein Backup 💾</h3><p class="muted">${last?'Deine letzte Sicherung ist über 30 Tage her.':'Du hast deine Daten noch nie gesichert.'} Übungen, Verlauf und Notizen liegen nur auf diesem Gerät.</p>
+      <button class="btn primary" data-a="go">Jetzt sichern</button><button class="btn ghost" data-a="later">Später erinnern</button>`,a=>{if(a==='go'){show('v-set');$('#btnExport').click()}});
+  },1500);
+})();
+$('#exTabSearch').addEventListener('input',renderExercises);
+$('#exTabClear').onclick=()=>{$('#exTabSearch').value='';renderExercises()};
 /* ===== Updates: neue Version erkennen und automatisch neu laden ===== */
-const APP_VERSION='v34';
+const APP_VERSION='v37';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
