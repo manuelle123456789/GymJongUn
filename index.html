@@ -155,6 +155,19 @@ nav.tabs button.on{color:var(--accent)}
 .notebox .xrow{margin-bottom:12px}
 .notebox .xname{font-size:16px;font-weight:600;color:#e6e9ee;margin-bottom:6px}
 .histmore{width:100%;margin-top:4px}
+.searchbox{margin-top:14px}
+.sfield{display:flex;align-items:center;gap:8px;background:#262b33;border:1.5px solid #3d4450;border-radius:14px;padding:4px 6px 4px 12px}
+.sfield:focus-within{border-color:var(--accent)}
+.sfield input{flex:1;min-width:0;background:none;border:0;outline:none;font-size:17px;padding:10px 0;color:var(--text);-webkit-user-select:text;user-select:text}
+.sfield input::placeholder{color:#8b93a1}
+.sfield input::-webkit-search-cancel-button{display:none}
+.sfield button{width:34px;height:34px;border-radius:10px;color:var(--muted);display:none}
+.searchbox.open .sfield button{display:block}
+#exResults{display:none;margin-top:8px}
+.searchbox.open #exResults{display:block}
+.rcount{color:var(--muted);font-size:13px;margin:4px 2px 8px}
+.addbtn{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:24px;font-weight:800;flex:none}
+.addbtn.done{background:var(--card2);color:var(--accent);font-size:18px}
 .coolhint{margin-top:14px;display:flex;gap:10px;align-items:center;color:var(--rest);background:#0f2129;border-radius:12px;padding:12px;font-size:14px}
 
 /* Timer */
@@ -237,11 +250,15 @@ nav.tabs button.on{color:var(--accent)}
 
 <!-- ===== Plan ===== -->
 <section class="view" id="v-plan"><div class="wrap">
-  <div class="row between"><button class="chip sm" id="btnBack">← Zurück</button><div class="row"><button class="chip sm" id="btnOrder">⇅ Reihenfolge</button><button class="chip sm" id="btnShuffle">↻ Neu mischen</button></div></div>
+  <div class="row between"><button class="chip sm" id="btnBack">← Zurück</button><div class="row"><button class="chip sm" id="btnOrder">✎ Anpassen</button><button class="chip sm" id="btnShuffle">↻ Neu mischen</button></div></div>
   <h1 id="planTitle" style="margin-top:16px"></h1>
   <p class="muted" id="planDesc" style="margin-top:-8px"></p>
   <div id="planLast"></div>
   <div class="card"><ul class="exlist" id="planList"></ul></div>
+  <div class="searchbox">
+    <div class="sfield"><span>🔍</span><input id="exSearch" type="search" placeholder="Übung suchen, z. B. Liegestütz, Rücken, Kettlebell, Rotation" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button id="exSearchClose" aria-label="Suche schließen">✕</button></div>
+    <div id="exResults"></div>
+  </div>
   <div class="coolhint" id="planCool"></div>
 </div>
 <div class="sticky"><div class="inner"><button class="btn primary" id="btnStart">▶ Training starten</button></div></div>
@@ -726,7 +743,7 @@ function buildTimerOnly(c){
   buildPhases(w);return w;
 }
 $('#btnCreate').onclick=()=>{
-  orderMode=false;
+  orderMode=false;$('#exSearch').value='';$('.searchbox').classList.remove('open');
   if(config.timerOnly){current=buildTimerOnly(config);startRun(current);return}
   current=buildWorkout(config);
   if(!current.items.length){toast('Keine Übungen für diese Regionen');return}
@@ -740,6 +757,43 @@ function moveItem(i,d){
   const j=i+d,it=current.items;if(j<0||j>=it.length)return;
   [it[i],it[j]]=[it[j],it[i]];buildPhases(current);renderPlan();
 }
+function removeItem(i){
+  if(current.items.length<=1){toast('Mindestens eine Übung muss bleiben');return}
+  current.items.splice(i,1);buildPhases(current);renderPlan();
+}
+/* ===== Übungssuche: filtert live beim Tippen, alle Wörter müssen passen ===== */
+const SYN={push:'liegestütz liegestuetz push-up pushup',press:'drücken presse',squat:'kniebeuge squat',lunge:'ausfallschritt lunge',hinge:'kreuzheben hüftbeuge deadlift',
+  glute:'po gesäß glute',calf:'wade',pull:'rudern ziehen zug',backext:'rückenstrecker',overhead:'überkopf schulterdrücken',delt:'schulter',biceps:'bizeps',triceps:'trizeps',
+  rope:'seil springen',jacks:'hampelmann jumping jack',jump:'sprung springen',run:'laufen',burpee:'burpee'};
+const norm=t=>String(t).toLowerCase().replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ß/g,'ss').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/[-–_/,;.]/g,' ');
+function hay(e){
+  const f=family(e);
+  return norm([e.name,...e.regions.map(regName),...needs(e).map(eqName),needs(e).length?'':'ohne gerät körpergewicht frei',
+    e.core?CORE_TYPES[e.core]:'',e.stab?STAB_TYPES[e.stab]:'',SYN[f]||'',e.hard?'anspruchsvoll schwer':''].join(' '));
+}
+function renderSearch(){
+  const q=norm($('#exSearch').value).trim(),words=q.split(/\s+/).filter(Boolean);
+  const inPlan=new Set(current.items.map(x=>x.ex.id));
+  let list=exercises.filter(e=>{const h=hay(e);return words.every(w=>h.includes(w))});
+  list.sort((a,b)=>{const an=words.every(w=>norm(a.name).includes(w)),bn=words.every(w=>norm(b.name).includes(w));return (bn-an)||a.name.localeCompare(b.name,'de')});
+  $('#exResults').innerHTML=`<div class="rcount">${list.length} Übung${list.length===1?'':'en'}${words.length?' passend':' – tippe, um zu filtern'}</div>`+
+    (list.length?`<div class="card" style="padding:4px 14px"><ul class="exlist" id="resUl">${list.map(e=>exRow({name:e.name,
+      sub:`<span class="rtags">${e.regions.map(r=>`<span class="tag">${regName(r)}</span>`).join('')}${needs(e).map(q=>`<span class="tag" style="color:var(--warn)">${eqName(q)}</span>`).join('')}</span>`,
+      desc:e.desc,extra:inPlan.has(e.id)?`<button class="addbtn done" disabled aria-label="Bereits im Training">✓</button>`:`<button class="addbtn" data-add="${e.id}" aria-label="Hinzufügen">+</button>`})).join('')}</ul></div>`
+      :'<div class="empty">Keine passende Übung. Eigene Übungen legst du unter „Übungen“ an.</div>');
+  const ul=$('#resUl');if(ul)bindDesc(ul);
+  $$('[data-add]').forEach(b=>b.onclick=()=>addItem(b.dataset.add));
+}
+function addItem(id){
+  const e=exercises.find(x=>x.id===id);if(!e)return;
+  const reg=e.regions.find(r=>current.regions.includes(r))||e.regions[0];
+  if(!current.regions.includes(reg))current.regions.push(reg);
+  current.items.push({ex:e,reg,reps:(current.mode==='tabata'||current.mode==='zirkel')?null:repsFor(e,current)});
+  buildPhases(current);renderPlan();toast('Hinzugefügt: '+e.name);
+}
+$('#exSearch').addEventListener('focus',()=>{$('.searchbox').classList.add('open');renderSearch()});
+$('#exSearch').addEventListener('input',renderSearch);
+$('#exSearchClose').onclick=()=>{$('#exSearch').value='';$('.searchbox').classList.remove('open');$('#exSearch').blur()};
 function swapItem(idx){
   const it=current.items[idx],used=new Set(current.items.map(x=>x.ex.id));
   let free=shuffle(poolFor(it.reg).filter(e=>!used.has(e.id)&&e.id!==it.ex.id)); // mit und ohne Hilfsmittel gemischt
@@ -772,14 +826,17 @@ function renderPlan(){
   const last=w.shared||(w.planId?history.find(h=>h.planId===w.planId):null),lx=(last&&last.exNotes)||{};
   $('#planLast').innerHTML=last?`<div class="lastres">${w.shared?'📨 Geteiltes Training':'↻ Letztes Mal'} (${new Date(last.date).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})}): <b>${resText(last)}</b> in ${fmt(last.done)} min${last.note?`<br><span>📝 ${esc(last.note)}</span>`:''}</div>`:'';
   $('#planList').innerHTML=w.items.map((it,i)=>exRow({num:i+1,name:it.ex.name,sub:(lx[i]?`<b style="color:var(--accent)">${w.shared?'Notiz':'Zuletzt'}: ${esc(lx[i])}</b> · `:'')+regName(it.reg)+(it.reg==='bauch'&&it.ex.core?' · '+CORE_TYPES[it.ex.core]:'')+(it.reg==='core'&&it.ex.stab?' · '+STAB_TYPES[it.ex.stab]:'')+(needs(it.ex).length?' · '+needs(it.ex).map(eqName).join(', '):''),right:w.mode==='tabata'?'max.':w.mode==='zirkel'?w.zWork+' s':repText(it.ex,it.reps),desc:it.ex.desc,
-    extra:orderMode?`<button class="iconbtn" data-up="${i}" aria-label="Nach oben" ${i===0?'disabled style="opacity:.3"':''}>↑</button><button class="iconbtn" data-down="${i}" aria-label="Nach unten" ${i===w.items.length-1?'disabled style="opacity:.3"':''}>↓</button>`
+    extra:orderMode?`<button class="iconbtn" data-up="${i}" aria-label="Nach oben" ${i===0?'disabled style="opacity:.3"':''}>↑</button><button class="iconbtn" data-down="${i}" aria-label="Nach unten" ${i===w.items.length-1?'disabled style="opacity:.3"':''}>↓</button><button class="iconbtn" data-rm="${i}" aria-label="Entfernen" style="color:var(--danger)">✕</button>`
       :`<button class="iconbtn" data-swap="${i}" aria-label="Übung tauschen">↻</button>`})).join('');
   $$('[data-up]').forEach(b=>b.onclick=()=>moveItem(+b.dataset.up,-1));
   $$('[data-down]').forEach(b=>b.onclick=()=>moveItem(+b.dataset.down,1));
-  $('#btnOrder').classList.toggle('on',orderMode);$('#btnOrder').textContent=orderMode?'✓ Fertig':'⇅ Reihenfolge';
+  $$('[data-rm]').forEach(b=>b.onclick=()=>removeItem(+b.dataset.rm));
+  $('#btnOrder').classList.toggle('on',orderMode);$('#btnOrder').textContent=orderMode?'✓ Fertig':'✎ Anpassen';
   bindDesc($('#planList'));
   $$('[data-swap]').forEach(b=>b.onclick=()=>swapItem(+b.dataset.swap));
   if(w.items.length<w.wanted)toast(`Nur ${w.items.length} passende Übungen vorhanden`);
+  w.wanted=w.items.length;
+  if($('.searchbox').classList.contains('open'))renderSearch();
   $('#planCool').innerHTML=`<span style="font-size:20px">🧘</span><span>Danach als Vorschlag: Cool-down mit ${w.cool.length} Dehnungen (≈ ${fmtMin(stretchDur(w.cool))})</span>`;
 }
 
@@ -1350,7 +1407,7 @@ renderCreate();
 openShared();
 $('#btnPasteShared').onclick=pasteShared;
 /* ===== Updates: neue Version erkennen und automatisch neu laden ===== */
-const APP_VERSION='v29';
+const APP_VERSION='v33';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
