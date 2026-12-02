@@ -776,13 +776,51 @@ function renderSearch(){
   const inPlan=new Set(current.items.map(x=>x.ex.id));
   let list=exercises.filter(e=>{const h=hay(e);return words.every(w=>h.includes(w))});
   list.sort((a,b)=>{const an=words.every(w=>norm(a.name).includes(w)),bn=words.every(w=>norm(b.name).includes(w));return (bn-an)||a.name.localeCompare(b.name,'de')});
-  $('#exResults').innerHTML=`<div class="rcount">${list.length} Übung${list.length===1?'':'en'}${words.length?' passend':' – tippe, um zu filtern'}</div>`+
+  $('#exResults').innerHTML=`<button class="btn ghost" id="btnNewEx" style="margin-bottom:8px">＋ Eigene Übung erstellen${words.length?` „${esc($('#exSearch').value.trim())}“`:''}</button><div class="rcount">${list.length} Übung${list.length===1?'':'en'}${words.length?' passend':' – tippe, um zu filtern'}</div>`+
     (list.length?`<div class="card" style="padding:4px 14px"><ul class="exlist" id="resUl">${list.map(e=>exRow({name:e.name,
       sub:`<span class="rtags">${e.regions.map(r=>`<span class="tag">${regName(r)}</span>`).join('')}${needs(e).map(q=>`<span class="tag" style="color:var(--warn)">${eqName(q)}</span>`).join('')}</span>`,
       desc:e.desc,extra:inPlan.has(e.id)?`<button class="addbtn done" disabled aria-label="Bereits im Training">✓</button>`:`<button class="addbtn" data-add="${e.id}" aria-label="Hinzufügen">+</button>`})).join('')}</ul></div>`
-      :'<div class="empty">Keine passende Übung. Eigene Übungen legst du unter „Übungen“ an.</div>');
+      :'<div class="empty">Keine passende Übung – erstelle sie oben als eigene Übung.</div>');
   const ul=$('#resUl');if(ul)bindDesc(ul);
   $$('[data-add]').forEach(b=>b.onclick=()=>addItem(b.dataset.add));
+  $('#btnNewEx').onclick=()=>newExerciseDialog($('#exSearch').value.trim());
+}
+/* Eigene Übung direkt aus dem Training heraus anlegen → wird unter „Übungen“ gespeichert und ins Training übernommen */
+function newExerciseDialog(prefill){
+  let regs=current.regions.filter(r=>REGIONS.some(x=>x.id===r)).slice(0,1),eq=[],unit='wdh',core=null,stab=null;
+  modal(`<div class="notebox"><h3>Eigene Übung erstellen</h3><p class="nmeta">Wird unter „Übungen“ gespeichert und direkt zum Training hinzugefügt.</p>
+    <label for="neName">Name</label><input class="nf" id="neName" value="${esc(prefill||'')}" placeholder="z. B. Kettlebell Seitstütz">
+    <label for="neDesc">Kurze Erklärung (optional)</label><textarea class="nf" id="neDesc" rows="2" placeholder="Ausführung in 1–2 Sätzen"></textarea>
+    <label>Anzahl (Level „Mittel“)</label><div class="row"><input class="nf" id="neReps" type="number" inputmode="numeric" min="1" value="12" style="flex:1"><div class="seg" id="neUnit" style="flex:1"><button data-u="wdh" class="on">Wdh.</button><button data-u="sek">Sek.</button></div></div>
+    <label>Regionen</label><div class="chips" id="neRegs"></div>
+    <div id="neCoreW"><label>Bauch-Reiz</label><div class="chips" id="neCore"></div></div>
+    <div id="neStabW"><label>Core-Reiz</label><div class="chips" id="neStab"></div></div>
+    <label>Hilfsmittel (leer = Körpergewicht)</label><div class="chips" id="neEq"></div></div>
+    <button class="btn primary" id="neSave">＋ Speichern &amp; hinzufügen</button><button class="btn ghost" data-a="x">Abbrechen</button>`);
+  const chipRow=(el,items,isOn,toggle)=>{$(el).innerHTML=items.map(([k,v])=>`<button class="chip sm ${isOn(k)?'on':''}" data-k="${k}">${v}</button>`).join('');
+    $(el).querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{toggle(c.dataset.k);draw()})};
+  function draw(){
+    chipRow('#neRegs',REGIONS.map(r=>[r.id,r.name]),k=>regs.includes(k),k=>{regs=regs.includes(k)?regs.filter(x=>x!==k):[...regs,k]});
+    chipRow('#neEq',EQUIP.map(q=>[q.id,q.name]),k=>eq.includes(k),k=>{eq=eq.includes(k)?eq.filter(x=>x!==k):[...eq,k]});
+    chipRow('#neCore',Object.entries(CORE_TYPES),k=>core===k,k=>{core=core===k?null:k});
+    chipRow('#neStab',Object.entries(STAB_TYPES),k=>stab===k,k=>{stab=stab===k?null:k});
+    $('#neCoreW').style.display=regs.includes('bauch')?'block':'none';
+    $('#neStabW').style.display=regs.includes('core')?'block':'none';
+  }
+  draw();
+  $$('#neUnit button').forEach(b=>b.onclick=()=>{unit=b.dataset.u;$$('#neUnit button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#neSave').onclick=()=>{
+    const name=$('#neName').value.trim(),reps=parseInt($('#neReps').value,10);
+    if(!name){toast('Bitte einen Namen eingeben');return}
+    if(exercises.some(e=>e.name.toLowerCase()===name.toLowerCase())){toast('Diese Übung gibt es schon – über die Suche hinzufügen');return}
+    if(!regs.length){toast('Bitte mindestens eine Region wählen');return}
+    if(!(reps>0)){toast('Bitte gültige Anzahl');return}
+    const e={id:uid(),name,regions:[...regs],reps,unit,equip:[...eq],desc:$('#neDesc').value.trim(),core:regs.includes('bauch')?core:null,stab:regs.includes('core')?stab:null};
+    exercises.push(e);store.set('fa_exercises',exercises);
+    $('#modal').classList.remove('on');
+    $('#exSearch').value='';addItem(e.id);toast('Gespeichert & hinzugefügt: '+name);
+  };
+  setTimeout(()=>{try{$('#neName').focus()}catch(e){}},50);
 }
 function addItem(id){
   const e=exercises.find(x=>x.id===id);if(!e)return;
@@ -1407,7 +1445,7 @@ renderCreate();
 openShared();
 $('#btnPasteShared').onclick=pasteShared;
 /* ===== Updates: neue Version erkennen und automatisch neu laden ===== */
-const APP_VERSION='v33';
+const APP_VERSION='v34';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
