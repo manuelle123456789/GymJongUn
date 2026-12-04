@@ -1,6 +1,6 @@
 // Offline-Cache. Bei jeder Änderung an der App die Versionsnummer erhöhen.
-const CACHE = 'gymjongun-v37';
-const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'steadymove-v43';
+const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, {cache: 'no-cache'}).then(r => c.put(f, r))))));

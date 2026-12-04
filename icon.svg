@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">SteadyMove app icon</title><desc id="desc">Three small repeated actions above a flowing movement stroke, on a dark navy background.</desc>
+<rect width="512" height="512" fill="#022347"/>
+<path d="M52 385 C76 316 126 282 190 283 C248 284 291 269 334 238 C374 208 404 174 461 157 C427 192 402 228 365 260 C319 299 270 326 207 326 C143 326 93 340 52 385 Z" fill="#037370"/>
+<circle cx="178" cy="221" r="22" fill="#B0D73D"/>
+<circle cx="253" cy="171" r="28" fill="#B0D73D"/>
+<circle cx="340" cy="126" r="35" fill="#B0D73D"/>
+</svg>
