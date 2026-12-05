@@ -356,16 +356,18 @@ details.sec .secbody>.card{border:0;padding:4px 4px 0;box-shadow:none;background
   <button class="weekcard" id="weekCard"></button>
   <div class="quick" id="quick"></div>
   <div class="seg" id="kindSeg"><button data-k="0">Mit Übungen</button><button data-k="1">Nur Timer</button></div>
-  <h2 style="display:flex;justify-content:space-between;align-items:center"><span>1 · Modus</span><button class="infobtn" id="modeInfo" aria-label="Modi erklärt">ⓘ Was ist was?</button></h2>
+  <div id="regSec">
+  <h2 id="regHead">1 · Körperregionen</h2>
+  <div class="chips" id="regions"></div>
+  </div>
+  <h2 style="display:flex;justify-content:space-between;align-items:center"><span id="modeHead">2 · Modus</span><button class="infobtn" id="modeInfo" aria-label="Modi erklärt">ⓘ Was ist was?</button></h2>
   <div class="grid3 modes" id="modes"></div>
-  <h2 id="timeHead">2 · Zeit</h2>
+  <h2 id="timeHead">3 · Zeit</h2>
   <div class="card" id="timeBox"></div>
   <div id="exSections">
-  <h2 id="exCountHead">3 · Anzahl Übungen</h2>
+  <h2 id="exCountHead">4 · Anzahl Übungen</h2>
   <div class="card" id="exCountCard"><div class="row between"><span class="val" id="lblEx"></span><span class="muted small" id="lblSplit" style="text-align:right"></span></div><div id="slExWrap"></div></div>
-  <h2 id="regHead">4 · Körperregionen</h2>
-  <div class="chips" id="regions"></div>
-  <div id="moreWrap"><h2>5 · Weitere Optionen</h2><button class="moreopt" id="moreOpt"><span>Hilfsmittel &amp; Level</span><span class="mv" id="moreVal"></span><span class="caret">▾</span></button></div>
+  <div id="moreWrap"><h2 id="moreHead">5 · Weitere Optionen</h2><button class="moreopt" id="moreOpt"><span>Hilfsmittel &amp; Level</span><span class="mv" id="moreVal"></span><span class="caret">▾</span></button></div>
   <div id="eqLvSec">
   <h2>Hilfsmittel</h2>
   <div class="chips" id="equip"></div>
@@ -646,12 +648,12 @@ const STAB_MAP = {"Unterarmstütz": "ext", "Hollow Hold": "ext", "Dead Bug": "ex
 const CORE_EXERCISES = [{"name": "Body Saw", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Unterarmstütz. Den ganzen Körper über die Unterarme langsam vor und zurück schieben, Rücken bleibt gerade, kein Hohlkreuz.", "stab": "ext", "core": "tief"}, {"name": "Bärenstand halten", "regions": ["core"], "reps": 30, "unit": "sek", "equip": [], "desc": "Vierfüßlerstand, Knie 2–3 cm über dem Boden anheben und halten. Rücken flach, ruhig atmen.", "stab": "ext"}, {"name": "Hollow Rocks", "regions": ["core", "bauch"], "reps": 15, "unit": "wdh", "equip": [], "desc": "Aus dem Hollow Hold vor und zurück schaukeln wie ein Schaukelstuhl. Unterer Rücken bleibt rund am Boden, Körperspannung halten.", "stab": "ext", "core": "tief", "hard": true}, {"name": "Plank mit Arm- und Beinheben", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Hoher Liegestütz. Abwechselnd einen Arm nach vorn oder ein Bein nach hinten anheben, Hüfte bleibt waagerecht.", "stab": "rot"}, {"name": "Bird Dog im Stütz", "regions": ["core"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Hoher Liegestütz. Gegenüberliegenden Arm und Bein gleichzeitig anheben und kurz halten, Seite wechseln. Becken nicht kippen.", "stab": "rot", "hard": true}, {"name": "Seitstütz mit Hüftheben (je Seite)", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Seitstütz auf dem Unterarm. Hüfte langsam Richtung Boden senken und wieder über die Linie anheben.", "stab": "lat", "core": "anti"}, {"name": "Seitstütz mit Rotation (je Seite)", "regions": ["core"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Seitstütz, oberer Arm zur Decke. Arm unter dem Körper durchfädeln und wieder aufdrehen, Hüfte bleibt oben.", "stab": "rot"}, {"name": "Copenhagen Plank (je Seite)", "regions": ["core", "beine"], "reps": 20, "unit": "sek", "equip": [], "desc": "Seitstütz, oberes Bein auf Sofa oder Stuhl, unteres Bein in der Luft. Halten, Körper gerade. Trainiert auch die Adduktoren.", "stab": "lat", "hard": true}, {"name": "Glute Bridge March", "regions": ["core", "po"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Glute Bridge oben halten und abwechselnd ein Knie zur Brust heben. Becken bleibt gerade, nicht absinken.", "stab": "hip"}, {"name": "Umgekehrter Stütz", "regions": ["core", "po", "arme"], "reps": 30, "unit": "sek", "equip": [], "desc": "Im Sitzen Hände hinter dem Po, Beine gestreckt. Hüfte anheben, bis der Körper eine Linie bildet, halten.", "stab": "hip"}, {"name": "Kettlebell Racked Carry (je Seite)", "regions": ["core"], "reps": 40, "unit": "sek", "equip": ["kettlebell"], "desc": "Kettlebell in der Frontposition an der Schulter tragen und aufrecht gehen. Nicht zur Seite oder nach hinten lehnen.", "stab": "lat"}, {"name": "Kettlebell Overhead Carry (je Seite)", "regions": ["core", "schultern"], "reps": 30, "unit": "sek", "equip": ["kettlebell"], "desc": "Kettlebell mit gestrecktem Arm über Kopf tragen und gehen. Rippen unten, kein Hohlkreuz.", "stab": "lat"}, {"name": "Kettlebell Plank Pull-Through", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": ["kettlebell"], "desc": "Hoher Liegestütz, Kettlebell neben dem Körper. Mit der gegenüberliegenden Hand unter dem Körper durchziehen, Hüfte ruhig.", "stab": "rot"}, {"name": "Kettlebell Plank Row (je Seite)", "regions": ["core", "ruecken"], "reps": 8, "unit": "wdh", "equip": ["kettlebell"], "desc": "Hoher Liegestütz, eine Hand am Kettlebell-Griff. Kettlebell zur Hüfte rudern, ohne dass sich der Körper aufdreht.", "stab": "rot", "hard": true}, {"name": "Kettlebell Holzhacker (je Seite)", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell diagonal von der Hüfte über die andere Schulter führen und kontrolliert zurück. Bewegung aus dem Rumpf.", "stab": "rot", "core": "schraeg"}, {"name": "Kettlebell Suitcase Deadlift (je Seite)", "regions": ["core", "beine"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell seitlich neben einem Fuß. Mit geradem Rücken einseitig aufheben, ohne zur Seite zu kippen.", "stab": "lat"}, {"name": "Band Holzhacker (je Seite)", "regions": ["core", "bauch"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Band unten befestigt. Diagonal vom Knie über die gegenüberliegende Schulter ziehen, Arme gestreckt, Bewegung aus dem Rumpf.", "stab": "rot", "core": "schraeg"}, {"name": "Band Dead Bug", "regions": ["core", "bauch"], "reps": 10, "unit": "wdh", "equip": ["band"], "desc": "Dead Bug, die Hände halten ein hinter dem Kopf befestigtes Band über der Brust. Unterer Rücken bleibt am Boden.", "stab": "ext", "core": "tief"}, {"name": "Band Seitneigung (je Seite)", "regions": ["core"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Auf einem Bandende stehen, anderes Ende in der Hand. Kontrolliert zur Gegenseite aufrichten und langsam zurück.", "stab": "lat"}, {"name": "Band Überkopfdrücken kniend", "regions": ["core", "schultern"], "reps": 12, "unit": "wdh", "equip": ["band"], "desc": "Aufrecht kniend, Band unter den Knien. Über Kopf drücken, ohne ins Hohlkreuz zu gehen, Po angespannt.", "stab": "ext"}, {"name": "Band Glute Bridge", "regions": ["core", "po"], "reps": 15, "unit": "wdh", "equip": ["band"], "desc": "Band über den Knien. Glute Bridge und oben die Knie gegen das Band nach außen drücken.", "stab": "hip"}];
 const ABS_EXERCISES = [{"name": "Sit-ups", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Rückenlage, Füße aufgestellt. Mit Bauchkraft Wirbel für Wirbel bis zum Sitzen aufrollen und langsam wieder ablegen. Nicht mit Schwung arbeiten.", "core": "gerade"}, {"name": "Toe Touches", "regions": ["bauch"], "reps": 15, "unit": "wdh", "equip": [], "desc": "Rückenlage, Beine senkrecht nach oben. Mit gestreckten Armen Richtung Zehen greifen, dabei die Schultern vom Boden lösen. Langsam zurück.", "core": "gerade"}, {"name": "Butterfly Sit-ups", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": [], "desc": "Fußsohlen aneinander, Knie fallen nach außen. Arme über dem Kopf, aufrollen und mit den Händen zu den Füßen greifen, langsam ablegen.", "core": "gerade"}, {"name": "Crunch halten", "regions": ["bauch"], "reps": 20, "unit": "sek", "equip": [], "desc": "Crunch-Position: Schulterblätter angehoben, Blick schräg nach oben. Oben halten und ruhig weiteratmen, Nacken locker.", "core": "gerade"}, {"name": "Klappmesser", "regions": ["bauch"], "reps": 10, "unit": "wdh", "equip": [], "desc": "Rückenlage, Arme und Beine gestreckt. Oberkörper und Beine gleichzeitig anheben und in der Mitte treffen, kontrolliert ablegen.", "core": "gerade", "hard": true}, {"name": "Kettlebell Crunch", "regions": ["bauch"], "reps": 12, "unit": "wdh", "equip": ["kettlebell"], "desc": "Rückenlage, Füße aufgestellt, Kettlebell an den Hörnern auf der Brust. Schulterblätter mit Bauchkraft anheben, langsam ablegen.", "core": "gerade"}, {"name": "Kettlebell Sit-up", "regions": ["bauch"], "reps": 10, "unit": "wdh", "equip": ["kettlebell"], "desc": "Kettlebell vor der Brust halten, Füße aufgestellt. Bis zum Sitzen aufrollen und kontrolliert ablegen. Füße bleiben am Boden.", "core": "gerade", "hard": true}, {"name": "Band Crunch kniend", "regions": ["bauch"], "reps": 15, "unit": "wdh", "equip": ["band"], "desc": "Band oben befestigt, kniend die Enden neben dem Kopf halten. Oberkörper einrollen, Ellbogen Richtung Knie, Hüfte bleibt ruhig.", "core": "gerade"}];
 const MODES = {
+  sets:{name:'SETS',desc:'Sätze & Wiederholungen, Pause dazwischen'},
+  mobility:{name:'MOBILITY',desc:'Dehnen & Beweglichkeit'},
   amrap:{name:'AMRAP',desc:'So viele Runden wie möglich'},
   emom:{name:'EMOM',desc:'Feste Intervalle, z. B. jede Minute'},
   tabata:{name:'TABATA',desc:'Belastung / Pause im Wechsel'},
-  zirkel:{name:'ZIRKEL',desc:'Stationen nacheinander, mehrere Durchgänge'},
-  sets:{name:'SETS',desc:'Sätze & Wiederholungen, Pause dazwischen'},
-  mobility:{name:'MOBILITY',desc:'Dehnen & Beweglichkeit'}
+  zirkel:{name:'ZIRKEL',desc:'Stationen nacheinander, mehrere Durchgänge'}
 };
 const LEVELS = {anf:{name:'Anfänger',f:.7},mit:{name:'Mittel',f:1},fort:{name:'Fortgeschr.',f:1.3}};
 const ZIRKEL_PRESETS = [{n:'45/15 × 3',w:45,c:15,r:3,p:60},{n:'30/15 × 4',w:30,c:15,r:4,p:60},{n:'60/20 × 3',w:60,c:20,r:3,p:90}];
@@ -759,27 +761,30 @@ $('#moreOpt').onclick=()=>{moreOpen=!moreOpen;$('#eqLvSec').classList.toggle('on
 function renderCreate(){
   $$('#kindSeg button').forEach(b=>{b.classList.toggle('on',+b.dataset.k===(config.timerOnly?1:0));
     b.onclick=()=>{config.timerOnly=b.dataset.k==='1';saveConfig();renderCreate()}});
-  $('#exSections').style.display=config.timerOnly?'none':'block';
+  $('#exSections').style.display=$('#regSec').style.display=config.timerOnly?'none':'block';
   $('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode ${config.mode===k?'on':''}" data-m="${k}"><b>${m.name}</b><span>${m.desc}</span></button>`).join('');
   $$('#modes .mode').forEach(b=>b.onclick=()=>{config.mode=b.dataset.m;saveConfig();renderCreate()});
-  $('#timeHead').textContent=config.mode==='tabata'?'2 · Runden & Intervalle':config.mode==='zirkel'?'2 · Stationen & Zeiten':config.mode==='sets'?'2 · Sätze & Pause':config.mode==='mobility'?'2 · Dauer & Haltezeit':'2 · Zeit';
+  const timeName=config.mode==='tabata'?'Runden & Intervalle':config.mode==='zirkel'?'Stationen & Zeiten':config.mode==='sets'?'Sätze & Pause':config.mode==='mobility'?'Dauer & Haltezeit':'Zeit';
   $('#exCountHead').style.display=$('#exCountCard').style.display=(config.mode==='zirkel'||config.mode==='mobility')?'none':'';
+  { let n=0;const num=t=>(++n)+' · '+t;
+    if(!config.timerOnly)$('#regHead').textContent=num('Körperregionen');
+    $('#modeHead').textContent=num('Modus');$('#timeHead').textContent=num(timeName);
+    if(!config.timerOnly&&config.mode!=='zirkel'&&config.mode!=='mobility')$('#exCountHead').textContent=num('Anzahl Übungen');
+    if(!config.timerOnly&&config.mode!=='mobility')$('#moreHead').textContent=num('Weitere Optionen'); }
   $('#moreWrap').style.display=config.mode==='mobility'?'none':'';
   $('#eqLvSec').classList.toggle('on',moreOpen&&config.mode!=='mobility');$('#moreOpt').classList.toggle('open',moreOpen);
-  $('#regHead').textContent=config.mode==='mobility'?'3 · Körperregionen':'4 · Körperregionen';
 
-  const minChips=`<div class="chips">${[10,15,20,30,45].map(n=>`<button class="chip sm" data-min="${n}">${n}</button>`).join('')}</div>`;
+  const minRow=(sid,lbl,right)=>`<div class="row between"><span class="val" id="${lbl}"></span><span class="muted small" style="text-align:right">${right}</span></div>${sliderHTML(sid)}`;
   if(config.mode==='amrap'){
-    $('#timeBox').innerHTML=`<div class="big" id="lblMin"></div>${sliderHTML('slMin')}${minChips}`;
+    $('#timeBox').innerHTML=minRow('slMin','lblMin','Gesamtdauer');
   }else if(config.mode==='emom'){
-    $('#timeBox').innerHTML=`<div class="big" id="lblMin"></div>${sliderHTML('slMin')}${minChips}
+    $('#timeBox').innerHTML=minRow('slMin','lblMin','Gesamtdauer')+`
       <button class="linkbtn ${emomOpen?'open':''}" id="emomToggle"><span>Alle <b id="lblInt"></b> eine Übung · <span id="lblRounds"></span></span><span class="caret">▾</span></button>
       <div class="panel ${emomOpen?'on':''}" id="emomPanel">${sliderHTML('slInt')}
         <div class="chips">${[30,60,90,120,180].map(n=>`<button class="chip sm" data-int="${n}">${fmtInt(n)}</button>`).join('')}</div></div>`;
   }else if(config.mode==='mobility'){
-    $('#timeBox').innerHTML=`<div class="big" id="lblMob"></div>${sliderHTML('slMob')}
-      <div class="chips">${[5,10,15,20,30].map(n=>`<button class="chip sm" data-mob="${n}">${n}</button>`).join('')}</div>
-      <div style="margin:14px 0 8px">Haltezeit pro Dehnung</div><div class="seg" id="mobHold">${[20,30,45,60].map(v=>`<button data-v="${v}" class="${config.mobHold===v?'on':''}">${v} s</button>`).join('')}</div>
+    $('#timeBox').innerHTML=minRow('slMob','lblMob','Gesamtdauer')+`
+      <div style="margin:10px 0 8px">Haltezeit pro Dehnung</div><div class="seg" id="mobHold">${[20,30,45,60].map(v=>`<button data-v="${v}" class="${config.mobHold===v?'on':''}">${v} s</button>`).join('')}</div>
       <div class="muted small" style="margin:8px 0 0">Erst lockernde Bewegungen, dann Dehnungen zum Halten${''}. Ab 10 min endet die Einheit mit ruhiger Bauchatmung.</div>`;
   }else if(config.mode==='sets'){
     const row=(lbl,id,sid)=>`<div class="trow"><div class="row between"><span class="muted">${lbl}</span><span class="val" id="${id}"></span></div>${sliderHTML(sid)}</div>`;
@@ -841,7 +846,7 @@ function renderCreate(){
 }
 function updateCreate(){
   const set=(id,t)=>{const e=document.getElementById(id);if(e)e.innerHTML=t};
-  set('lblMin',config.minutes+' min');
+  set('lblMin',config.minutes+'<small> min</small>');
   set('lblInt',fmtInt(config.emomInt));
   const er=emomRounds(config),rest=config.minutes*60-er*config.emomInt;
   set('lblRounds',er+' Runden'+(rest>0?` (${fmt(er*config.emomInt)} min)`:''));
@@ -853,7 +858,7 @@ function updateCreate(){
   set('lblZT','Gesamtdauer ≈ '+fmt(zTotal(config))+' min');
   $$('[data-zp]').forEach(c=>{const p=ZIRKEL_PRESETS[+c.dataset.zp];c.classList.toggle('on',p.w===config.zWork&&p.c===config.zChange&&p.r===config.zRounds&&p.p===config.zRest)});
   set('lblTT','Gesamtdauer ≈ '+fmt(tabTotal(config))+' min');
-  set('lblMob',config.mobMinutes+' min');$$('[data-mob]').forEach(c=>c.classList.toggle('on',+c.dataset.mob===config.mobMinutes));
+  set('lblMob',config.mobMinutes+'<small> min</small>');$$('[data-mob]').forEach(c=>c.classList.toggle('on',+c.dataset.mob===config.mobMinutes));
   set('lblSC',config.setCount+'<small> ×</small>');set('lblSR',fmtInt(config.setRest));
   $$('[data-sr]').forEach(c=>c.classList.toggle('on',+c.dataset.sr===config.setRest));
   set('lblSO',config.setOrder==='round'?'Alle Übungen nacheinander, dann Pause und die nächste Runde. Schneller, aber anstrengender.':'Erst alle Sätze einer Übung, dann die nächste. Klassisch wie im Krafttraining.');
@@ -2088,7 +2093,7 @@ $('#btnPasteShared').onclick=pasteShared;
 $('#exTabSearch').addEventListener('input',renderExercises);
 $('#exTabClear').onclick=()=>{$('#exTabSearch').value='';renderExercises()};
 /* ===== Updates: neue Version erkennen und automatisch neu laden ===== */
-const APP_VERSION='v48';
+const APP_VERSION='v49';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
