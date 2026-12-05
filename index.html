@@ -294,6 +294,46 @@ html[data-theme=dark] .modal{background:rgba(0,8,20,.65)}
 html[data-theme=dark] [style*="#6A4FB3"]{color:#B9A6F0!important}
 html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#011A36}
 
+/* ===== Schnellstart ===== */
+.quick{margin:0 0 14px}
+.quick h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.qrow{display:flex;align-items:center;gap:10px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:6px;text-align:left;cursor:pointer}
+.qrow .qt{flex:1;min-width:0}
+.qrow .qt b{display:block;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qrow .qt span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qplay{flex:none;width:44px;height:44px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:18px;display:grid;place-items:center}
+.qfast{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.qfast button{background:var(--soft);color:var(--accent);border-radius:14px;padding:12px 10px;font-weight:700;font-size:15px;text-align:left;line-height:1.2}
+.qfast button small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
+/* ===== Weitere Optionen ===== */
+.moreopt{display:flex;width:100%;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left}
+.moreopt .mv{flex:1;color:var(--muted);font-size:14px;margin-left:8px;text-align:right}
+.moreopt .caret{transition:transform .2s;margin-left:8px}
+.moreopt.open .caret{transform:rotate(180deg)}
+#eqLvSec{display:none}#eqLvSec.on{display:block}
+/* ===== Einklappbare Einstellungen ===== */
+details.sec{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+details.sec>summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary:after{content:"▾";color:var(--muted);transition:transform .2s}
+details.sec[open]>summary:after{transform:rotate(180deg)}
+details.sec>summary small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+details.sec .secbody{padding:0 12px 14px}
+details.sec .secbody>.card{border:0;padding:4px 4px 0;box-shadow:none;background:none}
+/* ===== Willkommen ===== */
+#onb{position:fixed;inset:0;z-index:88;background:var(--bg);display:none;flex-direction:column;padding:calc(24px + var(--safe-t)) 22px calc(22px + var(--safe-b))}
+#onb.on{display:flex}
+#onb .ob{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:460px;margin:0 auto;width:100%}
+#onb h2{font-size:28px;text-transform:none;letter-spacing:-.02em;color:var(--text);margin:14px 0 10px;font-weight:800}
+#onb p{font-size:17px;line-height:1.45;color:var(--muted);margin:0 0 12px}
+#onb .obdots{display:flex;gap:6px;justify-content:center;margin:12px 0}
+#onb .obdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+#onb .obdots i.on{background:var(--accent);width:22px;border-radius:9px}
+#onb .obfeat{list-style:none;padding:0;margin:8px 0 0}
+#onb .obfeat li{display:flex;gap:12px;align-items:center;padding:9px 0;font-size:16px}
+#onb .obfeat li span{flex:none;width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:19px}
+#onb>.btn,#onb .obdots{max-width:460px;margin-left:auto;margin-right:auto;width:100%}
+.empty .btn{margin-top:14px}
 /* ===== Home-Bildschirm-Hilfe ===== */
 .a2hs{list-style:none;margin:10px 0 0;padding:0;counter-reset:st}
 .a2hs li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -314,6 +354,7 @@ html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#
   <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span class="wm">Steady<b>Move</b></span></div>
   <h1>Training erstellen</h1>
   <button class="weekcard" id="weekCard"></button>
+  <div class="quick" id="quick"></div>
   <div class="seg" id="kindSeg"><button data-k="0">Mit Übungen</button><button data-k="1">Nur Timer</button></div>
   <h2 style="display:flex;justify-content:space-between;align-items:center"><span>1 · Modus</span><button class="infobtn" id="modeInfo" aria-label="Modi erklärt">ⓘ Was ist was?</button></h2>
   <div class="grid3 modes" id="modes"></div>
@@ -324,11 +365,12 @@ html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#
   <div class="card" id="exCountCard"><div class="row between"><span class="val" id="lblEx"></span><span class="muted small" id="lblSplit" style="text-align:right"></span></div><div id="slExWrap"></div></div>
   <h2 id="regHead">4 · Körperregionen</h2>
   <div class="chips" id="regions"></div>
+  <div id="moreWrap"><h2>5 · Weitere Optionen</h2><button class="moreopt" id="moreOpt"><span>Hilfsmittel &amp; Level</span><span class="mv" id="moreVal"></span><span class="caret">▾</span></button></div>
   <div id="eqLvSec">
-  <h2>5 · Hilfsmittel</h2>
+  <h2>Hilfsmittel</h2>
   <div class="chips" id="equip"></div>
   <p class="muted small" id="equipHint" style="margin:8px 0 0"></p>
-  <h2>6 · Level</h2>
+  <h2>Level</h2>
   <div class="seg" id="levels"></div>
   </div>
   </div>
@@ -403,21 +445,24 @@ html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#
 <!-- ===== Einstellungen ===== -->
 <section class="view" id="v-set"><div class="wrap">
   <h1>Einstellungen</h1>
+  <h2>Gewohnheit</h2>
+  <div class="card" id="habitBox"></div>
   <h2>Darstellung</h2>
   <div class="card"><div style="margin-bottom:8px">Nachtmodus</div><div class="seg" id="themeSeg"></div>
     <p class="muted small" style="margin:8px 0 0">„Automatisch" folgt der Einstellung deines iPhones (hell am Tag, dunkel nachts, wenn so eingestellt).</p></div>
   <h2>App installieren</h2>
   <div class="card inst"><img src="icon.svg" alt="" width="44" height="44"><div style="flex:1"><b id="instState">Auf den Home-Bildschirm legen</b><div class="muted small" id="instSub">Dann startet SteadyMove wie eine richtige App.</div></div></div>
   <button class="btn ghost" id="btnA2HS" style="margin-top:8px">📲 Anleitung mit Bildern</button>
-  <h2>Gewohnheit</h2>
-  <div class="card" id="habitBox"></div>
-  <h2>Trainingstermine</h2>
-  <div class="card" id="calBox"></div>
-  <h2>Signale</h2>
+  <h2>Mehr</h2>
+  <details class="sec" id="secSig"><summary><span>🔔 Signale &amp; Töne<small>Töne, Vibration, Countdown, Vorlauf</small></span></summary><div class="secbody">
   <div class="card" id="setBox"></div>
   <div class="note" id="vibNote" style="display:none">Dein Browser unterstützt keine Vibration. Auf dem iPhone erlaubt Safari Webseiten grundsätzlich nicht, das Gerät vibrieren zu lassen. Die Töne funktionieren trotzdem.</div>
   <button class="btn ghost" id="btnTest" style="margin-top:12px">🔊 Signale testen</button>
-  <h2>Daten</h2>
+  </div></details>
+  <details class="sec" id="secCal"><summary><span>📅 Trainingstermine<small>Feste Tage in den iPhone-Kalender</small></span></summary><div class="secbody">
+  <div class="card" id="calBox"></div>
+  </div></details>
+  <details class="sec" id="secData"><summary><span>💾 Daten &amp; Backup<small>Exportieren, importieren, Verlauf löschen</small></span></summary><div class="secbody">
   <div class="card">
     <p style="margin:0 0 4px;font-weight:700">Sichern &amp; Übertragen</p>
     <p class="muted small" style="margin:0 0 10px">Speichert Übungen, Verlauf mit Notizen und Einstellungen in einer Datei. Damit kannst du alles sichern oder auf ein anderes Gerät übertragen.</p>
@@ -426,6 +471,8 @@ html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#
     <input type="file" id="importFile" accept=".json,application/json,text/plain" style="display:none">
   </div>
   <button class="btn danger" id="btnClearHist" style="margin-top:12px">Verlauf löschen</button>
+  </div></details>
+  <button class="btn ghost" id="btnOnbAgain" style="margin-top:14px">👋 Einführung erneut ansehen</button>
   <p class="muted small" style="margin-top:20px">App-Version <b id="appVer"></b> · Alle Daten bleiben nur auf diesem Gerät. Der Verlauf wird nicht automatisch gelöscht – sichere ihn regelmäßig per Export.</p>
 </div></section>
 
@@ -461,6 +508,7 @@ html[data-theme=dark] #timer.rest,html[data-theme=dark] #timer.cool{background:#
 </div></nav>
 
 <div class="toast" id="toast"></div>
+<div id="onb"></div>
 <div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
 
 <script>
@@ -697,6 +745,7 @@ function bindSlider(id,o){
 function show(v){
   $$('.view').forEach(x=>x.classList.toggle('on',x.id===v));
   $$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||((v==='v-plan'||v==='v-cool')&&b.dataset.v==='v-create')));
+  if(v==='v-create')renderQuick();
   if(v==='v-history')renderHistory();
   if(v==='v-ex')renderExercises();
   if(v==='v-set')renderSettings();
@@ -705,7 +754,8 @@ function show(v){
 $$('nav.tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
 /* ===== Erstellen ===== */
-let emomOpen=false;
+let emomOpen=false,moreOpen=false;
+$('#moreOpt').onclick=()=>{moreOpen=!moreOpen;$('#eqLvSec').classList.toggle('on',moreOpen);$('#moreOpt').classList.toggle('open',moreOpen)};
 function renderCreate(){
   $$('#kindSeg button').forEach(b=>{b.classList.toggle('on',+b.dataset.k===(config.timerOnly?1:0));
     b.onclick=()=>{config.timerOnly=b.dataset.k==='1';saveConfig();renderCreate()}});
@@ -714,7 +764,8 @@ function renderCreate(){
   $$('#modes .mode').forEach(b=>b.onclick=()=>{config.mode=b.dataset.m;saveConfig();renderCreate()});
   $('#timeHead').textContent=config.mode==='tabata'?'2 · Runden & Intervalle':config.mode==='zirkel'?'2 · Stationen & Zeiten':config.mode==='sets'?'2 · Sätze & Pause':config.mode==='mobility'?'2 · Dauer & Haltezeit':'2 · Zeit';
   $('#exCountHead').style.display=$('#exCountCard').style.display=(config.mode==='zirkel'||config.mode==='mobility')?'none':'';
-  $('#eqLvSec').style.display=config.mode==='mobility'?'none':'';
+  $('#moreWrap').style.display=config.mode==='mobility'?'none':'';
+  $('#eqLvSec').classList.toggle('on',moreOpen&&config.mode!=='mobility');$('#moreOpt').classList.toggle('open',moreOpen);
   $('#regHead').textContent=config.mode==='mobility'?'3 · Körperregionen':'4 · Körperregionen';
 
   const minChips=`<div class="chips">${[10,15,20,30,45].map(n=>`<button class="chip sm" data-min="${n}">${n}</button>`).join('')}</div>`;
@@ -811,6 +862,7 @@ function updateCreate(){
   $$('[data-int]').forEach(c=>c.classList.toggle('on',+c.dataset.int===config.emomInt));
   $$('[data-pre]').forEach(c=>{const p=TABATA_PRESETS[+c.dataset.pre];c.classList.toggle('on',p.r===config.tabRounds&&p.w===config.tabWork&&p.p===config.tabRest)});
   const regNames=config.regions.map(id=>REGIONS.find(r=>r.id===id)?.name).filter(Boolean);
+  set('moreVal',(config.equip.length?config.equip.map(eqName).join(', '):'Körpergewicht')+' · '+LEVELS[config.level].name);
   set('equipHint',config.equip.length?'Übungen mit diesen Hilfsmitteln werden bevorzugt, Körpergewicht füllt auf.':'Nichts gewählt = nur Körpergewicht.');
   set('lblEx',config.exCount+'<small> Übung'+(config.exCount===1?'':'en')+'</small>');
   const q=quotas(config.regions.length,config.exCount);
@@ -1088,7 +1140,7 @@ function swapItem(idx){
 /* Übungs-Zeile mit aufklappbarer Erklärung (antippen = auf/zu) */
 const regName=id=>REGIONS.find(r=>r.id===id)?.name||'';
 function exRow({num,name,sub,right,desc,extra=''}){
-  return `<li class="exi${desc?' hasdesc':''}"><div class="exline">${num!=null?`<span class="num">${num}</span>`:''}<span class="name">${esc(name)}${desc?'<span class="ii">ⓘ</span>':''}${sub?`<small>${sub}</small>`:''}</span>${right?`<span class="reps">${right}</span>`:''}${extra}</div>${desc?`<div class="desc">${esc(desc)}</div>`:''}</li>`;
+  return `<li class="exi${desc?' hasdesc':''}"><div class="exline">${num!=null?`<span class="num">${num}</span>`:''}<span class="name">${esc(name)}${sub?`<small>${sub}</small>`:''}</span>${right?`<span class="reps">${right}</span>`:''}${extra}</div>${desc?`<div class="desc">${esc(desc)}</div>`:''}</li>`;
 }
 function bindDesc(root){
   root.querySelectorAll('li.hasdesc').forEach(li=>li.onclick=e=>{if(e.target.closest('button'))return;li.classList.toggle('open')});
@@ -1518,7 +1570,7 @@ function goalDialog(){
   const upd=d=>{g=Math.min(7,Math.max(1,g+d));$('#gV').textContent=g};
   $('#gM').onclick=()=>upd(-1);$('#gP').onclick=()=>upd(1);
   $('#gSave').onclick=()=>{settings.weeklyGoal=g;store.set('fa_settings',settings);syncWeeks();$('#modal').classList.remove('on');renderWeek();if($('#v-set').classList.contains('on'))renderSettings();toast('Wochenziel: '+g+'× pro Woche')};
-  $('#gCal').onclick=()=>{$('#modal').classList.remove('on');show('v-set');setTimeout(()=>{const c=$('#calBox');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},100)};
+  $('#gCal').onclick=()=>{$('#modal').classList.remove('on');show('v-set');setTimeout(()=>{$('#secCal').open=true;const c=$('#calBox');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},100)};
 }
 function snapshot(w){
   const keys=['mode','level','regions','minutes','emomInt','tabRounds','tabWork','tabRest','zWork','zChange','zRounds','zRest','setCount','setRest','setOrder','mobMinutes','mobHold','timerOnly'];
@@ -1639,7 +1691,7 @@ function renderHistory(){
   $('#stats').innerHTML=`<div class="card"><b>${history.length}</b><span>Trainings gesamt</span></div>
     <div class="card"><b>${week.length}</b><span>letzte 7 Tage</span></div>
     <div class="card"><b>${Math.round(history.reduce((s,h)=>s+h.done,0)/60)}</b><span>Minuten gesamt</span></div>`;
-  if(!history.length){$('#histList').innerHTML='<div class="empty">Noch keine Trainings gespeichert.</div>';return}
+  if(!history.length){$('#histList').innerHTML='<div class="empty">Noch keine Trainings gespeichert.<br>Dein erstes Training ist nur einen Tipp entfernt.<button class="btn primary" id="histStart">⚡ 5-Minuten-Training starten</button></div>';$('#histStart').onclick=()=>quickStart('kraft');return}
   const shown=histAll?history:history.slice(0,10),rest=history.length-shown.length;
   $('#histList').innerHTML=shown.map(h=>{
     const d=new Date(h.date);
@@ -1881,6 +1933,68 @@ function showA2HS(os){
 }
 $('#btnA2HS').onclick=()=>showA2HS(isIOS()||!/Android/.test(navigator.userAgent)?'ios':'and');
 
+
+/* ===== Schnellstart: zuletzt genutzte Trainings & 5-Minuten-Einheiten ===== */
+function recentPlans(){
+  const seen=new Set(),out=[];
+  for(const h of history){if(!h.plan||h.timerOnly)continue;const k=h.planId||h.id;if(seen.has(k))continue;seen.add(k);out.push(h);if(out.length===3)break}
+  return out;
+}
+function planLabel(h){
+  const p=h.plan,regs=(p.regions||[]).map(regName).filter(Boolean).join(' + ');
+  return {title:`${MODES[p.mode]?.name||''}${regs?' · '+regs:''}`,sub:`${fmt(h.done)} min · ${p.items.length} Übungen · ${new Date(h.date).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'})}`};
+}
+function renderQuick(){
+  const r=recentPlans();
+  $('#quick').innerHTML=(r.length?`<h3>Nochmal trainieren</h3>${r.map(h=>{const l=planLabel(h);return `<div class="qrow" data-qopen="${h.id}"><div class="qt"><b>${esc(l.title)}</b><span>${esc(l.sub)}</span></div><button class="qplay" data-qgo="${h.id}" aria-label="Sofort starten">▶</button></div>`}).join('')}`:'')+
+    `<div class="qfast"><button data-qf="kraft">⚡ 5 Minuten Kraft<small>Ganzkörper, ohne Geräte</small></button><button data-qf="mob">🧘 5 Minuten Mobility<small>Lockern &amp; dehnen</small></button></div>`;
+  $$('[data-qopen]').forEach(el=>el.onclick=e=>{if(e.target.closest('[data-qgo]'))return;const h=history.find(x=>x.id===el.dataset.qopen);if(h){orderMode=false;repeatWorkout(h)}});
+  $$('[data-qgo]').forEach(b=>b.onclick=()=>{const h=history.find(x=>x.id===b.dataset.qgo);if(!h)return;orderMode=false;repeatWorkout(h);if(current&&!current.timerOnly)startRun(current)});
+  $$('[data-qf]').forEach(b=>b.onclick=()=>quickStart(b.dataset.qf));
+}
+function quickStart(kind){
+  const c={...config,timerOnly:false,equip:[]};
+  if(kind==='mob')Object.assign(c,{mode:'mobility',mobMinutes:5,mobHold:config.mobHold||30,regions:['ganzkoerper']});
+  else Object.assign(c,{mode:'amrap',minutes:5,exCount:4,regions:['ganzkoerper']});
+  const keep=config.equip;config.equip=[];   // Auswahl ohne Geräte
+  try{current=buildWorkout(c)}finally{config.equip=keep}
+  if(!current.items.length){toast('Keine passenden Übungen');return}
+  orderMode=false;renderPlan();show('v-plan');
+}
+
+/* ===== Willkommen beim ersten Start ===== */
+let obStep=0,obGoal=3;
+function showOnboarding(){obStep=0;obGoal=settings.weeklyGoal||3;renderOnb();$('#onb').classList.add('on')}
+function renderOnb(){
+  const steps=[
+    `<img src="icon.svg" alt="" width="72" height="72" style="border-radius:18px">
+     <h2>Willkommen bei Steady<span style="color:var(--accent)">Move</span></h2>
+     <p>Kurze Trainings, die in deinen Alltag passen – damit Bewegung zur Gewohnheit wird.</p>
+     <ul class="obfeat"><li><span>⚡</span>Schon 5 Minuten zählen</li><li><span>🎯</span>Ein Wochenziel statt Perfektion</li><li><span>🔔</span>Der Timer sagt dir per Ton, wann es weitergeht</li></ul>`,
+    `<h2>Wie oft pro Woche?</h2>
+     <p>Wähle lieber eine Zahl, die du sicher schaffst. Jede Woche, in der du dein Ziel erreichst, verlängert deine Serie.</p>
+     <div class="gstep"><button id="obM">−</button><b id="obV">${obGoal}</b><button id="obP">+</button></div>
+     <p style="text-align:center;font-size:15px">Trainings pro Woche</p>`,
+    `<h2>Als App speichern</h2>
+     <p>${isStandalone()?'Super – du nutzt SteadyMove schon als App vom Home-Bildschirm.':'Lege SteadyMove auf deinen Home-Bildschirm. Dann startet es wie eine App, und deine Trainings bleiben gespeichert.'}</p>
+     ${isStandalone()?'':'<button class="btn ghost" id="obHelp">📲 So geht’s – mit Bildern</button>'}`
+  ];
+  $('#onb').innerHTML=`<div class="ob">${steps[obStep]}</div>
+    <div class="obdots">${steps.map((_,i)=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>
+    <button class="btn primary" id="obNext">${obStep<steps.length-1?'Weiter':'Los geht’s'}</button>
+    ${obStep>0?'<button class="btn ghost" id="obBack" style="margin-top:8px;background:none;color:var(--muted)">Zurück</button>':''}`;
+  const g=d=>{obGoal=Math.min(7,Math.max(1,obGoal+d));$('#obV').textContent=obGoal};
+  if($('#obM')){$('#obM').onclick=()=>g(-1);$('#obP').onclick=()=>g(1)}
+  if($('#obHelp'))$('#obHelp').onclick=()=>showA2HS(isIOS()||!/Android/.test(navigator.userAgent)?'ios':'and');
+  if($('#obBack'))$('#obBack').onclick=()=>{obStep--;renderOnb()};
+  $('#obNext').onclick=()=>{
+    if(obStep===1){settings.weeklyGoal=obGoal;store.set('fa_settings',settings);syncWeeks();renderWeek()}
+    if(obStep<2){obStep++;renderOnb();return}
+    store.set('fa_onboarded',1);$('#onb').classList.remove('on');renderQuick();if($('#v-set').classList.contains('on'))renderSettings();
+  };
+}
+$('#btnOnbAgain').onclick=showOnboarding;
+
 $('#btnTest').onclick=()=>{ensureAudio();SIG.go();setTimeout(SIG.halfRound,900);setTimeout(SIG.tick,1700);setTimeout(SIG.half,2400);setTimeout(SIG.end,3700)};
 /* ===== Export / Import ===== */
 function exportData(){
@@ -1957,7 +2071,8 @@ $('#modeInfo').onclick=()=>modal(`<h3>Die Modi kurz erklärt</h3><ul class="minf
   <li><b>MOBILITY</b> · <span class="muted">Dehnen &amp; Beweglichkeit</span><p>Eine ruhige Einheit für die gewählten Körperregionen: erst lockernde Bewegungen, dann Dehnungen zum Halten, am Ende ruhige Atmung. Ideal an Tagen mit wenig Energie oder als Ausgleich – zählt fürs Wochenziel.</p><p class="ex">Beispiel: 10 min Rücken + Schultern, 30 s pro Dehnung.</p></li>
 </ul><button class="btn primary" data-a="ok">Verstanden</button>`);
 renderCreate();
-syncWeeks();renderWeek();$('#weekCard').onclick=goalDialog;
+syncWeeks();renderWeek();$('#weekCard').onclick=goalDialog;renderQuick();
+if(!store.get('fa_onboarded',0)){if(history.length)store.set('fa_onboarded',1);else showOnboarding()}
 openShared();
 $('#btnPasteShared').onclick=pasteShared;
 /* Erinnerung: alle 30 Tage sichern (nur wenn es etwas zu sichern gibt) */
@@ -1973,7 +2088,7 @@ $('#btnPasteShared').onclick=pasteShared;
 $('#exTabSearch').addEventListener('input',renderExercises);
 $('#exTabClear').onclick=()=>{$('#exTabSearch').value='';renderExercises()};
 /* ===== Updates: neue Version erkennen und automatisch neu laden ===== */
-const APP_VERSION='v47';
+const APP_VERSION='v48';
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   const hadCtrl=!!navigator.serviceWorker.controller;let reloading=false;
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
